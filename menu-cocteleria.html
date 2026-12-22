@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Cocktails Menu — Papaya 102</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --sand:#f6f1e7;
+        --paper:#fbf8f1;
+        --ink:#191919;
+        --ink-soft:#5a564c;
+        --line:#8f8a7d;
+        --black:#1b1b1b;
+      }
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        background:var(--sand);
+        color:var(--ink);
+        font-family:"Poppins", "Avenir Next", "Segoe UI", sans-serif;
+        font-weight:400;
+        font-size:16.5px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      .page{
+        max-width:680px;
+        margin:0 auto;
+        background:var(--paper);
+        box-shadow:0 0 60px rgba(28,26,22,.08);
+        padding:0 26px 64px;
+      }
+      @media (min-width:720px){
+        body{ padding:40px 0 64px; }
+        .page{ padding:0 56px 72px; }
+      }
+
+      header{
+        text-align:center;
+        padding:48px 0 36px;
+      }
+      .brand{
+        font-size:clamp(30px, 8vw, 44px);
+        font-weight:700;
+        letter-spacing:.1em;
+        margin:0 0 8px;
+      }
+      .byline{
+        font-size:13.5px;
+        font-weight:600;
+        letter-spacing:.22em;
+        margin:0 0 30px;
+      }
+      .menu-title{
+        font-size:clamp(19px, 5vw, 24px);
+        font-weight:600;
+        letter-spacing:.12em;
+        margin:0 0 10px;
+      }
+      .menu-hours{
+        font-size:15.5px;
+        font-weight:500;
+        letter-spacing:.06em;
+        color:var(--ink-soft);
+        margin:0;
+      }
+
+      section{
+        border-top:1px solid var(--line);
+        padding:36px 0 10px;
+        text-align:center;
+      }
+      .bar{
+        display:inline-block;
+        background:var(--black);
+        color:#fff;
+        font-size:15px;
+        font-weight:600;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        padding:11px 26px;
+        margin:0 0 8px;
+        line-height:1.3;
+        max-width:100%;
+      }
+      .bar-sub{
+        font-size:14px;
+        font-weight:600;
+        letter-spacing:.14em;
+        text-transform:uppercase;
+        color:var(--ink-soft);
+        margin:0 0 26px;
+      }
+      .item{
+        text-align:left;
+        margin:0 0 24px;
+      }
+      .item-head{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+        gap:16px;
+      }
+      .item-name{
+        font-weight:600;
+        font-size:15.5px;
+        letter-spacing:.03em;
+        text-transform:uppercase;
+        margin:0;
+      }
+      .item-price{
+        font-weight:600;
+        font-size:15.5px;
+        white-space:nowrap;
+      }
+      .item-desc{
+        font-size:14.5px;
+        line-height:1.55;
+        margin:3px 0 0;
+      }
+      .item-desc.en{ color:var(--ink-soft); }
+      .item-desc.flavors{ font-style:italic; }
+      .group-title{
+        font-weight:600;
+        font-size:15px;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        text-align:left;
+        margin:28px 0 16px;
+      }
+      .note{
+        font-size:14.5px;
+        line-height:1.6;
+        text-align:left;
+        margin:0 0 6px;
+      }
+      .note.en{ color:var(--ink-soft); margin-bottom:10px; }
+      footer{
+        border-top:1px solid var(--line);
+        margin-top:36px;
+        padding-top:32px;
+        text-align:center;
+      }
+      .vat{
+        font-size:13px;
+        letter-spacing:.04em;
+        line-height:1.9;
+        margin:0 0 26px;
+      }
+      .back-link{
+        display:inline-block;
+        color:var(--ink);
+        font-size:13px;
+        font-weight:600;
+        letter-spacing:.18em;
+        text-transform:uppercase;
+        text-decoration:none;
+        border:1px solid #b9b2a2;
+        border-radius:999px;
+        padding:9px 22px;
+      }
+      .back-link:active{ background:#ece5d5; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <header>
+        <p class="brand">PAPAYA 102</p>
+        <p class="byline">BY PAPAYA PLAYA PROJECT</p>
+        <p class="menu-title">COCTELER&Iacute;A &middot; COCKTAILS</p>
+        <p class="menu-hours">Bar Service 10:00AM &ndash; 11:00PM</p>
+      </header>
+
+      <main>
+        <section>
+          <h2 class="bar">Cocteler&iacute;a</h2>
+          <p class="bar-sub">Cocktails</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">PPP</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Bacardi 8, cordial de papaya con maracuy&aacute; y naranja.</p>
+            <p class="item-desc en">Bacardi 8, papaya passion fruit and orange.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Jade</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Mezcal Amaras Espadin, lim&oacute;n, toronja, jengibre y taj&iacute;n.</p>
+            <p class="item-desc en">Mezcal Amaras Espadin, lime, grapefruit, ginger and tajin.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Mezcalpe&ntilde;o</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Mezcal Amaras Espadin, licor de chile ancho, toronja, jalape&ntilde;o, taj&iacute;n.</p>
+            <p class="item-desc en">Mezcal Amaras Espadin, chili ancho liquor, grapefruit, jalape&ntilde;o, taj&iacute;n.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Freshh! Mezcal</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Mezcal Amaras Espadin, pepino, cilantro, naranja, lim&oacute;n, serrano, sal de gusano.</p>
+            <p class="item-desc en">Mezcal Amaras Espadin, cucumber, cilantro, orange, lime, serrano, worm salt.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Green Pi&ntilde;a</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Vodka Ketel one, pi&ntilde;a, menta, espirulina, lim&oacute;n.</p>
+            <p class="item-desc en">Vodka Ketel One, pineapple, mint, spiruline and lime.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Coral</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Tequila Tradicional Blanco, Controy, lim&oacute;n y sand&iacute;a.</p>
+            <p class="item-desc en">Tequila Tradicional Blanco, Controy, lime and watermelon.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ciruela Bushmills</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Whiskey Chivas Regal 12, Controy, ciruela, lim&oacute;n, miel de abeja.</p>
+            <p class="item-desc en">Whiskey Chivas Regal 12, Controy, plum, lime and bee honey.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Limoncello Spritz</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Limoncello hecho en casa, vino espumoso y rodaja de naranja.</p>
+            <p class="item-desc en">Homemade Limoncello, sparkling wine and orange slice.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Zacate Gin</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Gin/mezcal infusi&oacute;n de zacate lim&oacute;n, agua t&oacute;nica y rodaja de naranja.</p>
+            <p class="item-desc en">Gin/mezcal, lemon grass infusion, tonic water and orange slice.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Kensei Fig</p><span class="item-price">$350</span></div>
+            <p class="item-desc">Whisky Kensei, higo, tamarindo, vainilla y canela.</p>
+            <p class="item-desc en">Whisky Kensei, fig, tamarind, vanilla and cinnamon.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Cocktail de Temporada</p><span class="item-price">$250</span></div>
+            <p class="item-desc">Pregunta al cantinero por el. / Ask to the bartender.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">C&oacute;cteles Cl&aacute;sicos</h2>
+          <p class="bar-sub">Classic Cocktails</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Mojito</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Ron Bacardi blanco, lim&oacute;n, menta, az&uacute;car y agua con gas.</p>
+            <p class="item-desc en">Rum Bacardi blanco, lime, mint, sugar and sparkling water.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Mezcalita</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Mezcal Amaras Espadin, Controy y jugo de lim&oacute;n.</p>
+            <p class="item-desc en">Mezcal Amaras Espadin, Controy and lime juice.</p>
+            <p class="item-desc flavors">Maracuy&aacute;, jamaica, pi&ntilde;a, toronja, pepino / Passion fruit, hibiscus, pineapple, grapefruit, cucumber</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Margarita</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Tequila Tradicional Blanco, Controy y jugo de lim&oacute;n.</p>
+            <p class="item-desc en">Tequila Tradicional blanco, Controy and lime juice.</p>
+            <p class="item-desc flavors">Maracuy&aacute;, pi&ntilde;a, sand&iacute;a / Passion fruit, pineapple, watermelon.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Carajillo</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Licor 43 y caf&eacute; espresso.</p>
+            <p class="item-desc en">Liquor 43 and espresso.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Espresso Martini</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Vodka Ketel One, licor Kahl&uacute;a y cold brew.</p>
+            <p class="item-desc en">Vodka Ketel One, Kahlua liquor and cold brew.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Negroni</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Gin Hendricks, Campari y Cinzano Rosso.</p>
+            <p class="item-desc en">Gin Hendricks, Campari and Cinzano Rosso.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Aperol Spritz</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Licor Aperol, vino espumoso y rodaja de naranja.</p>
+            <p class="item-desc en">Aperol liquor, sparkling wine and orange slice.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Pi&ntilde;a Colada</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Ron Bacardi blanco, jugo de pi&ntilde;a fresca y crema de coco.</p>
+            <p class="item-desc en">Rum Bacardi blanco, pineapple juice and coconut cream.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Naked &amp; Famous</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Mezcal Amar&aacute;s espadin, Chartreuse amarillo y Aperol.</p>
+            <p class="item-desc en">Mezcal Amaras Espadin, yellow Chartreuse and Aperol.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Bloody Mary</p><span class="item-price">$310</span></div>
+            <p class="item-desc">Vodka Ketel One, jugo de tomate, salsa maggi, inglesa, tabasco, jugo de lim&oacute;n, sal y pimienta.</p>
+            <p class="item-desc en">Vodka Ketel One, tomato juice, maggi sauce, tabasco, lime juice, salt and pepper.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Cervezas Nacionales</h2>
+          <p class="bar-sub">Mexican Beers</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Corona, Victoria (355ml)</p><span class="item-price">$150</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Modelo Especial, Negra Modelo (355ml)</p><span class="item-price">$160</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Cervezas Artesanales Locales</h2>
+          <p class="bar-sub">Craft Local Beers</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Colimita Lager, Colimita Cero, Piedra Lisa (355ml)</p><span class="item-price">$180</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Extras</h2>
+          <p class="bar-sub">Add Ons</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Chelada y Michelada</p><span class="item-price">$35</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Clamato</p><span class="item-price">$65</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ojo Rojo</p><span class="item-price">$85</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Sin Alcohol</h2>
+          <p class="bar-sub">Non Alcoholic</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Bui Still Artisan Water (480ml)</p><span class="item-price">$150</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Evian Still Artisan Water (330ml)</p><span class="item-price">$140</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Evian Still Artisan Water (750ml)</p><span class="item-price">$220</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Hethe Still Artisan Water (330ml)</p><span class="item-price">$130</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Perrier Sparkling Water (330ml)</p><span class="item-price">$160</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Perrier Sparkling Water (750ml)</p><span class="item-price">$220</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Jugos Frescos</h2>
+          <p class="bar-sub">Fresh Juices (250ml)</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Naranja, Sand&iacute;a, Pomelo, Pi&ntilde;a</p><span class="item-price">$110</span></div>
+            <p class="item-desc en">Orange, Watermelon, Grapefruit, Pineapple</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Aguas de Fruta Fresca</h2>
+          <p class="bar-sub">Fresh Fruit Waters (250ml)</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Pi&ntilde;a / Menta, Guayaba / Lima / Menta, Maracuy&aacute;, Pepino / Lima</p><span class="item-price">$110</span></div>
+            <p class="item-desc en">Pineapple / Mint, Guava / Lime / Mint, Passion Fruit, Cucumber / Lime</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Smoothies</h2>
+          <p class="bar-sub">(250ml)</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Strawberries / Banana, Mango / Orange, Strawberries / Coconut Cream</p><span class="item-price">$180</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Refrescos</h2>
+          <p class="bar-sub">Sodas</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Coca-Cola, Coca-Cola Dieta, Sprite y Fresca (355ml)</p><span class="item-price">$115</span></div>
+            <p class="item-desc en">Coke, Diet Coke, Sprite &amp; Fresca</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Red Bull Regular y Red Bull Sin Azucar (250ml)</p><span class="item-price">$140</span></div>
+            <p class="item-desc en">Regular Red Bull &amp; Red Bull Sugar Free</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Botellas</h2>
+          <p class="bar-sub">Bottles</p>
+          <p class="note">Todas las botellas vienen acompa&ntilde;adas de 5 refrescos o 1 jarra de zumo a elegir. Todas las copas son de 45 ml.</p>
+          <p class="note en">All bottles come with either 5 soft drinks or 1 pitcher of juice of your choice. All glasses are 45 ml.</p>
+          <p class="note">Precios: Botella &middot; Copa &nbsp;/&nbsp; Prices: Bottle &middot; Glass</p>
+
+          <p class="group-title">Cognac</p>
+          <div class="item"><div class="item-head"><p class="item-name">Remy Martin VSOP (700 ml)</p><span class="item-price">$6,500 &middot; $500</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Hennessy VSOP (700 ml)</p><span class="item-price">$7,000 &middot; $550</span></div></div>
+
+          <p class="group-title">Rum</p>
+          <div class="item"><div class="item-head"><p class="item-name">Bacardi Blanco (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Zacapa 12 (700 ml)</p><span class="item-price">$6,000 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Zacapa 23 (750 ml)</p><span class="item-price">$7,000 &middot; $450</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Santa Teresa (750 ml)</p><span class="item-price">$7,500 &middot; $450</span></div></div>
+
+          <p class="group-title">Tequila</p>
+          <div class="item"><div class="item-head"><p class="item-name">Don Julio Blanco (700 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Don Julio Reposado (700 ml)</p><span class="item-price">$6,000 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Don Julio A&ntilde;ejo (700 ml)</p><span class="item-price">$6,500 &middot; $400</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Don Julio 70 (700 ml)</p><span class="item-price">$7,000 &middot; $450</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tequila Cascahuin Blanco (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tequila Tradicional Blanco (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Patr&oacute;n Silver (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tequila Casamigos Blanco (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tequila Casamigos Reposado (750 ml)</p><span class="item-price">$5,500 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tequila Circulo Blanco (Kosher, 750 ml)</p><span class="item-price">$8,000 &middot; $500</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Jos&eacute; Cuervo Reserva de la Familia (750 ml)</p><span class="item-price">$13,500 &middot; $950</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Casa Dragones A&ntilde;ejo (750 ml)</p><span class="item-price">$13,000 &middot; $900</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Solarum Extra A&ntilde;ejo (750 ml)</p><span class="item-price">$15,000 &middot; $1,200</span></div></div>
+
+          <p class="group-title">Mezcal</p>
+          <div class="item"><div class="item-head"><p class="item-name">Amar&aacute;s Espad&iacute;n Joven (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Creyente Espad&iacute;n (750 ml)</p><span class="item-price">$5,500 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Montelobos Ensamble (750 ml)</p><span class="item-price">$5,300 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Creyente Cuishe (700 ml)</p><span class="item-price">$7,300 &middot; $450</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Creyente Tobala (750 ml)</p><span class="item-price">$7,500 &middot; $500</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Ojo de Tigre Ensamble Blanco (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Ojo de Tigre Ensamble Reposado (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">The Lost Explorer Salmiana (750 ml)</p><span class="item-price">$11,000 &middot; $950</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">The Lost Explorer Tobala (750 ml)</p><span class="item-price">$9,000 &middot; $900</span></div></div>
+
+          <p class="group-title">Liquors</p>
+          <div class="item"><div class="item-head"><p class="item-name">Bailey&rsquo;s (750 ml)</p><span class="item-price">$4,200 &middot; $330</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Fernet (750 ml)</p><span class="item-price">$4,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Amaretto Disaronno (750 ml)</p><span class="item-price">$3,500 &middot; $250</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Ancho Reyes Rojo (700 ml)</p><span class="item-price">$3,500 &middot; $250</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Jagermeister</p><span class="item-price">$4,200 &middot; $330</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Aperol</p><span class="item-price">$4,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Campari</p><span class="item-price">&ndash; &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Frangelico</p><span class="item-price">&ndash; &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Licor 43</p><span class="item-price">&ndash; &middot; $220</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Nixta</p><span class="item-price">&ndash; &middot; $210</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Sambuca Vaccari</p><span class="item-price">&ndash; &middot; $265</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Sambuca Vaccari Nero</p><span class="item-price">&ndash; &middot; $265</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">St. Germain</p><span class="item-price">$4,200 &middot; $265</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Strega</p><span class="item-price">&ndash; &middot; $265</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tio Pepe</p><span class="item-price">&ndash; &middot; $250</span></div></div>
+
+          <p class="group-title">Gin</p>
+          <div class="item"><div class="item-head"><p class="item-name">Hendrick&rsquo;s (750 ml)</p><span class="item-price">$5,500 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tanqueray London Dry (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tanqueray No. 10 (750 ml)</p><span class="item-price">$7,000 &middot; $400</span></div></div>
+
+          <p class="group-title">Whisky</p>
+          <div class="item"><div class="item-head"><p class="item-name">Black Bushmills (750 ml)</p><span class="item-price">$5,000 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Maker&rsquo;s Mark (750 ml)</p><span class="item-price">$5,000 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Jack Daniels (750 ml)</p><span class="item-price">$5,000 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Johnnie Walker Black Label (700 ml)</p><span class="item-price">$6,500 &middot; $500</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Johnnie Walker Gold Label (700 ml)</p><span class="item-price">$7,000 &middot; $500</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Johnnie Walker Green Label (700 ml)</p><span class="item-price">$7,500 &middot; $550</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Glenfidich 12 A&ntilde;os (750 ml)</p><span class="item-price">$7,500 &middot; $550</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Glenfidich 18 (750 ml)</p><span class="item-price">$13,500 &middot; $950</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Glenfiddich 21 (750 ml)</p><span class="item-price">$15,000 &middot; $1,200</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Chivas 18 (750 ml)</p><span class="item-price">$7,500 &middot; $550</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Chivas 25 (750 ml)</p><span class="item-price">$10,500 &middot; $550</span></div></div>
+
+          <p class="group-title">Vodka</p>
+          <div class="item"><div class="item-head"><p class="item-name">Ketel One (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Tito&rsquo;s (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Ciroc (750 ml)</p><span class="item-price">$5,000 &middot; $300</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Belvedere (750 ml)</p><span class="item-price">$6,000 &middot; $350</span></div></div>
+          <div class="item"><div class="item-head"><p class="item-name">Gray Goose (750 ml)</p><span class="item-price">$6,000 &middot; $350</span></div></div>
+        </section>
+      </main>
+
+      <footer>
+        <p class="vat">*PRECIOS EN PESOS MEXICANOS, INCLUYEN IVA<br />*PRICES IN MEXICAN PESOS, INCLUDE VAT</p>
+        <a class="back-link" href="index.html">&larr; Back to Schedule</a>
+      </footer>
+
+    </div>
+  </body>
+</html>
