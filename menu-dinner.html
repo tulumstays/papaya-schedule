@@ -150,6 +150,10 @@
         padding:9px 22px;
       }
       .back-link:active{ background:#ece5d5; }
+    
+      /* ---------- Nieve ligera ---------- */
+      #snow{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+      .wa-row{ display:block; }
     </style>
   </head>
   <body>
@@ -251,5 +255,40 @@
       </footer>
 
     </div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+    <script>
+      (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var c = document.getElementById('snow');
+        if (!c) return;
+        var ctx = c.getContext('2d');
+        var W, H, flakes = [];
+        var DPR = Math.min(window.devicePixelRatio || 1, 2);
+        function resize() {
+          W = window.innerWidth; H = window.innerHeight;
+          c.width = W * DPR; c.height = H * DPR;
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          var n = Math.min(70, Math.floor(W / 16));
+          flakes = [];
+          for (var i = 0; i < n; i++) flakes.push({ x: Math.random()*W, y: Math.random()*H, r: 0.8 + Math.random()*1.6, s: 0.15 + Math.random()*0.35, a: 0.15 + Math.random()*0.22, p: Math.random()*Math.PI*2, ps: 0.002 + Math.random()*0.006 });
+        }
+        function tick() {
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#7d8c9c';
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.s; f.p += f.ps; f.x += Math.sin(f.p) * 0.3;
+            if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+            if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
+            ctx.globalAlpha = f.a;
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(tick);
+        }
+        window.addEventListener('resize', resize);
+        resize(); tick();
+      })();
+    </script>
   </body>
 </html>
