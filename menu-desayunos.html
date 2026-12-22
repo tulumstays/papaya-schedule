@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Breakfast Menu — Papaya 102</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --sand:#f6f1e7;
+        --paper:#fbf8f1;
+        --ink:#191919;
+        --ink-soft:#5a564c;
+        --line:#8f8a7d;
+        --black:#1b1b1b;
+      }
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        background:var(--sand);
+        color:var(--ink);
+        font-family:"Poppins", "Avenir Next", "Segoe UI", sans-serif;
+        font-weight:400;
+        font-size:16.5px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      .page{
+        max-width:680px;
+        margin:0 auto;
+        background:var(--paper);
+        box-shadow:0 0 60px rgba(28,26,22,.08);
+        padding:0 26px 64px;
+      }
+      @media (min-width:720px){
+        body{ padding:40px 0 64px; }
+        .page{ padding:0 56px 72px; }
+      }
+
+      header{
+        text-align:center;
+        padding:48px 0 36px;
+      }
+      .brand{
+        font-size:clamp(30px, 8vw, 44px);
+        font-weight:700;
+        letter-spacing:.1em;
+        margin:0 0 8px;
+      }
+      .byline{
+        font-size:13.5px;
+        font-weight:600;
+        letter-spacing:.22em;
+        margin:0 0 30px;
+      }
+      .menu-title{
+        font-size:clamp(19px, 5vw, 24px);
+        font-weight:600;
+        letter-spacing:.12em;
+        margin:0 0 10px;
+      }
+      .menu-hours{
+        font-size:15.5px;
+        font-weight:500;
+        letter-spacing:.06em;
+        color:var(--ink-soft);
+        margin:0;
+      }
+
+      section{
+        border-top:1px solid var(--line);
+        padding:36px 0 10px;
+        text-align:center;
+      }
+      .bar{
+        display:inline-block;
+        background:var(--black);
+        color:#fff;
+        font-size:15px;
+        font-weight:600;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        padding:11px 26px;
+        margin:0 0 8px;
+        line-height:1.3;
+        max-width:100%;
+      }
+      .bar-sub{
+        font-size:14px;
+        font-weight:600;
+        letter-spacing:.14em;
+        text-transform:uppercase;
+        color:var(--ink-soft);
+        margin:0 0 26px;
+      }
+      .item{
+        text-align:left;
+        margin:0 0 24px;
+      }
+      .item-head{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+        gap:16px;
+      }
+      .item-name{
+        font-weight:600;
+        font-size:15.5px;
+        letter-spacing:.03em;
+        text-transform:uppercase;
+        margin:0;
+      }
+      .item-price{
+        font-weight:600;
+        font-size:15.5px;
+        white-space:nowrap;
+      }
+      .item-desc{
+        font-size:14.5px;
+        line-height:1.55;
+        margin:3px 0 0;
+      }
+      .item-desc.es{ color:var(--ink-soft); }
+      .plain-line{
+        font-size:15px;
+        line-height:1.7;
+        margin:0 0 14px;
+        text-align:left;
+      }
+      .plain-line .lead{
+        font-weight:600;
+        text-transform:uppercase;
+        letter-spacing:.03em;
+      }
+      .choose{
+        font-size:15px;
+        font-weight:600;
+        margin:0 0 22px;
+      }
+      .addons-title{
+        font-weight:600;
+        font-size:15.5px;
+        letter-spacing:.06em;
+        text-transform:uppercase;
+        margin:26px 0 18px;
+        text-align:left;
+      }
+      footer{
+        border-top:1px solid var(--line);
+        margin-top:36px;
+        padding-top:32px;
+        text-align:center;
+      }
+      .vat{
+        font-size:13px;
+        letter-spacing:.04em;
+        line-height:1.9;
+        margin:0 0 26px;
+      }
+      .back-link{
+        display:inline-block;
+        color:var(--ink);
+        font-size:13px;
+        font-weight:600;
+        letter-spacing:.18em;
+        text-transform:uppercase;
+        text-decoration:none;
+        border:1px solid #b9b2a2;
+        border-radius:999px;
+        padding:9px 22px;
+      }
+      .back-link:active{ background:#ece5d5; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <header>
+        <p class="brand">PAPAYA 102</p>
+        <p class="byline">BY PAPAYA PLAYA PROJECT</p>
+        <p class="menu-title">BREAKFAST &middot; DESAYUNO</p>
+        <p class="menu-hours">7:30AM &ndash; 12:00PM</p>
+      </header>
+
+      <main>
+        <section>
+          <h2 class="bar">Fresh, Natural &amp; Energy</h2>
+          <p class="bar-sub">Fresco, Natural y Energ&eacute;tico</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Seasonal Fresh Fruit | Fruta de Temporada</p><span class="item-price">$240</span></div>
+            <p class="item-desc">Seasonal fresh fruit (245gr) served with granola, yogurt and honey.</p>
+            <p class="item-desc es">Fruta fresca de temporada (245gr) servido con granola, yogurt y miel de abeja.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ginger Yogurt | Yogurt de Jengibre</p><span class="item-price">$220</span></div>
+            <p class="item-desc">Natural yogurt, ginger, granola, red fruits.</p>
+            <p class="item-desc es">Yogurt natural, jengibre rallado, granola y frutos rojos.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Coconut Chia Pudding | Pudding de Chia y Coco</p><span class="item-price">$220</span></div>
+            <p class="item-desc">Chia, coconut milk, amaranth, coconut, papaya, passion fruit syrup.</p>
+            <p class="item-desc es">Ch&iacute;a, leche de coco, amaranto, coco rallado, papaya, jarabe de maracuy&aacute;.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Oatmeal | Avena</p><span class="item-price">$200</span></div>
+            <p class="item-desc">Oatmeal cooked with almond milk (150gr) granola, banana, red fruit.</p>
+            <p class="item-desc es">Avena cocida con leche de almendra (150 gr), granola, pl&aacute;tano y frutos rojos.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Bread Basket | Canasta de Pan</p><span class="item-price">$200</span></div>
+            <p class="item-desc">Whole Grain Bread, Charcoal Bread, Rye Bread, butter, seasonal jam, seasonal hummus.</p>
+            <p class="item-desc es">Pan integral, pan de carb&oacute;n, pan de centeno, mantequilla, mermelada de temporada, hummus de temporada.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Sweet Bread | Pan Dulce</p><span class="item-price">$40</span></div>
+            <p class="item-desc">Chocolatin, Concha, Croissant y Pan del d&iacute;a.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">From Farm and Local Breakfast</h2>
+          <p class="bar-sub">Desayuno de Granja y Local</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Benedictine Eggs | Huevos Benedictinos</p><span class="item-price">$250</span></div>
+            <p class="item-desc">Poached egg, English muffin, Chipotle hollandaise sauce, chives, green salad, shakshuka sauce, bacon.</p>
+            <p class="item-desc es">Huevo pochado, muffin ingl&eacute;s, salsa holandesa de chipotle, ceboll&iacute;n, ensalada verde, salsa shakshuka, tocino.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Motule&ntilde;o Eggs | Huevos Motule&ntilde;os</p><span class="item-price">$240</span></div>
+            <p class="item-desc">Fried egg, corn tostada, beans, tomato sauce, Chiapas cheese, ranch cream, pickled onion, ripe plantain, ham, and peas.</p>
+            <p class="item-desc es">Huevo estrellado, tostada de ma&iacute;z, frijol, salsa de tomate, queso chiapas, crema de rancho, cebolla encurtida, pl&aacute;tano macho, jam&oacute;n y ch&iacute;charo.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Chilaquiles | Chilaquiles</p><span class="item-price">$220</span></div>
+            <p class="item-desc">Green or red sauce, fried egg, ranch cream, Chiapas cheese, pickled onion, cilantro.</p>
+            <p class="item-desc es">Salsa verde &oacute; roja, huevo estrellado, crema de rancho, queso chiapas, cebolla encurtida, cilantro.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Avocado Toast | Tostada de Aguacate</p><span class="item-price">$240</span></div>
+            <p class="item-desc">Sourdough bread, avocado pur&eacute;e, sauerkraut, soft egg, cherry tomatoes, lettuce salad.</p>
+            <p class="item-desc es">Pan de masa madre, pur&eacute; de aguacate, chucrut, huevo suave, tomate cherry, ensalada de lechuga.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Scrambled Eggs or Omelet | Huevos Revueltos u Omelet</p><span class="item-price">$230</span></div>
+            <p class="item-desc">Scrambled eggs or Omelet, ham, sun-dried tomatoes, avocado, beans, focaccia bread.</p>
+            <p class="item-desc es">Huevo revuelto o Omelet, jam&oacute;n, tomate deshidratado, aguacate, frijol, pan focaccia.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Hotcakes | Hotcakes</p><span class="item-price">$230</span></div>
+            <p class="item-desc">Hotcakes, caramelized banana, mixed berries, hazelnut, whipped cream.</p>
+            <p class="item-desc es">Hotcakes, pl&aacute;tano caramelizado, frutos rojos, avellana, crema montada.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Cazuela | Cazuela</p><span class="item-price">$240</span></div>
+            <p class="item-desc">Tomato sauce, drowned eggs, spinach, roasted panela cheese, saut&eacute;ed asparagus, roasted broccoli, cotija cheese, purslane, focaccia bread.</p>
+            <p class="item-desc es">Salsa de tomate, huevos ahogados, espinaca, queso panela asado, esp&aacute;rragos salteados, br&oacute;coli asado, queso cotija, verdolagas, pan focaccia.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Hojaldre Sandwich | S&aacute;ndwich de Hojaldre</p><span class="item-price">$300</span></div>
+            <p class="item-desc">Croissant, saut&eacute;ed spinach &amp; mushroom, goat cheese, smoked bacon, manchego cheese, fried egg, avocado, green salad.</p>
+            <p class="item-desc es">Pan croissant, espinaca salteada y champi&ntilde;&oacute;n, queso de cabra, tocino ahumado, queso manchego, huevo estrellado, aguacate, ensalada verde.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Breakfast Included</h2>
+          <p class="bar-sub">Desayuno Incluido</p>
+          <p class="choose">Choose 1 option from each section / Elegir 1 opci&oacute;n de cada secci&oacute;n</p>
+
+          <p class="plain-line"><span class="lead">Fresh, Natural &amp; Energy Breakfast</span><br />Desayuno Fresco, Natural y Energ&eacute;tico<br />Fruit plate / Plato de fruta &ndash; Coconut chia pudding / Pud&iacute;n de ch&iacute;a con coco &ndash; Bread basket / Cesta de pan &ndash; Ginger yogurt / Yogurt de jengibre &ndash; Oatmeal / Avena</p>
+
+          <p class="plain-line"><span class="lead">From Farm &amp; Local Breakfast</span><br />Desayuno de la Granja y Productos Locales<br />Benedictine eggs / Huevos benedictinos &ndash; Motule&ntilde;o eggs / Huevos motule&ntilde;os &ndash; Scrambled eggs or Omelet / Huevos revueltos u Omelet &ndash; Chilaquiles / Chilaquiles &ndash; Avocado toast / Tostada de aguacate &ndash; Hot cakes / Hot cakes &ndash; Hojaldre sandwich / S&aacute;ndwich de hojaldre &ndash; Cazuela / Cazuela</p>
+
+          <p class="plain-line"><span class="lead">1 Bread (Croissant, Concha, Chocolat&iacute;n)</span><br />1 Pan (Croissant, Concha, Chocolat&iacute;n)</p>
+
+          <p class="plain-line"><span class="lead">American Coffee or Tea</span><br />Caf&eacute; Americano o T&eacute;</p>
+
+          <p class="plain-line"><span class="lead">Juice of the Day</span><br />Jugo del D&iacute;a</p>
+
+          <p class="plain-line"><span class="lead">Shot of the Day</span><br />Trago del D&iacute;a</p>
+
+          <p class="addons-title">Add Ons | Extras</p>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Capuccino, Latte | Capuchino, Latte (1pz)</p><span class="item-price">$100</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Chicken | Pollo (150grs)</p><span class="item-price">$100</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Egg | Huevo (1pz)</p><span class="item-price">$40</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Bacon | Tocino (120grs)</p><span class="item-price">$100</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Avocado | Aguacate (100grs)</p><span class="item-price">$50</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Turkey Ham | Jam&oacute;n de Pavo (100grs)</p><span class="item-price">$100</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Serrano Ham | Jam&oacute;n Serrano (70grs)</p><span class="item-price">$150</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Queso | Cheese (100grs)</p><span class="item-price">$90</span></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p class="vat">*PRECIOS EN PESOS MEXICANOS, INCLUYEN IVA<br />*PRICES IN MEXICAN PESOS, INCLUDE VAT</p>
+        <a class="back-link" href="index.html">&larr; Back to Schedule</a>
+      </footer>
+
+    </div>
+  </body>
+</html>
