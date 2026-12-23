@@ -5,14 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Papaya 102 — Property Map</title>
+    <title>Papaya Playa Project — Map</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
     <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-
       :root{
         --sand:#f6f1e7;
         --paper:#fbf8f1;
@@ -20,259 +17,232 @@
         --ink-soft:#3d3d3d;
         --line:#8f8a7d;
         --black:#1b1b1b;
-        --poi:#51748c;
+        --accent:#b3402f;
       }
       *{ box-sizing:border-box; }
+      html, body{ height:100%; }
       body{
         margin:0;
         background:var(--sand);
         color:var(--ink);
         font-family:"Poppins", "Avenir Next", "Segoe UI", sans-serif;
-        font-weight:400;
-        font-size:17px;
-        line-height:1.6;
+        font-size:16px;
+        line-height:1.55;
+        display:flex;
+        flex-direction:column;
+        height:100dvh;
+        overflow:hidden;
         -webkit-font-smoothing:antialiased;
       }
-      .page{
-        max-width:680px;
-        margin:0 auto;
+
+      /* ---------- Top bar ---------- */
+      #topbar{
+        flex:0 0 auto;
         background:var(--paper);
-        box-shadow:0 0 60px rgba(28,26,22,.08);
-        padding:0 26px 64px;
+        border-bottom:1px solid var(--line);
+        padding:12px 16px 12px;
+        z-index:20;
       }
-      @media (min-width:720px){
-        body{ padding:40px 0 64px; }
-        .page{ padding:0 56px 72px; }
+      .brand-row{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        margin:0 0 10px;
       }
-
-      header{ text-align:center; padding:48px 0 30px; }
       .brand{
-        font-size:clamp(30px, 8vw, 44px);
         font-weight:700;
-        letter-spacing:.1em;
-        margin:0 0 8px;
+        letter-spacing:.14em;
+        font-size:15px;
+        margin:0;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
       }
-      .byline{
-        font-size:clamp(12px, 3.4vw, 15px);
-        font-weight:600;
-        letter-spacing:.22em;
-        margin:0 0 26px;
-      }
-      .bar{
-        display:inline-block;
-        background:var(--black);
-        color:#fff;
-        font-size:15.5px;
-        font-weight:600;
-        letter-spacing:.08em;
-        text-transform:uppercase;
-        padding:11px 30px;
-        margin:0 0 18px;
-        line-height:1.3;
-        max-width:100%;
-      }
-      .intro{
-        font-size:16px;
-        line-height:1.6;
-        max-width:34em;
-        margin:0 auto;
-      }
-      .back-link{
-        display:inline-block;
-        margin-top:16px;
-        color:var(--black);
-        font-size:13px;
-        font-weight:600;
-        letter-spacing:.1em;
-        text-transform:uppercase;
-        text-decoration:underline;
-        text-underline-offset:3px;
-      }
-
-      /* ---------- Room finder ---------- */
-      .finder{
-        border-top:1px solid var(--line);
-        padding:30px 0 26px;
-        text-align:center;
-      }
-      .finder label{
+      .brand small{
         display:block;
         font-weight:600;
-        font-size:15px;
-        letter-spacing:.06em;
-        text-transform:uppercase;
-        margin:0 0 12px;
+        letter-spacing:.3em;
+        font-size:10px;
+        color:var(--ink-soft);
       }
-      .finder-row{
-        display:flex;
-        gap:10px;
-        justify-content:center;
-        max-width:420px;
-        margin:0 auto;
-      }
-      .finder input{
-        flex:1 1 auto;
-        min-width:0;
-        font-family:inherit;
-        font-size:16px;
-        padding:10px 14px;
-        border:1px solid #b9b2a2;
-        border-radius:999px;
-        background:#fff;
-        color:var(--ink);
-        text-align:center;
-      }
-      .finder button{
+      #places-btn{
         flex:0 0 auto;
         background:var(--black);
         color:#fff;
         border:0;
         border-radius:999px;
         font-family:inherit;
-        font-size:13px;
+        font-size:12px;
         font-weight:600;
-        letter-spacing:.1em;
+        letter-spacing:.12em;
         text-transform:uppercase;
-        padding:10px 22px;
+        padding:9px 18px;
+        min-height:38px;
         cursor:pointer;
       }
-      .finder button:active{ background:#000; }
+      .finder-row{
+        display:flex;
+        gap:8px;
+      }
+      .finder-row input{
+        flex:1 1 auto;
+        min-width:0;
+        font-family:inherit;
+        font-size:16px;
+        padding:9px 16px;
+        border:1px solid #b9b2a2;
+        border-radius:999px;
+        background:#fff;
+        color:var(--ink);
+        min-height:42px;
+      }
+      .finder-row button{
+        flex:0 0 auto;
+        background:var(--black);
+        color:#fff;
+        border:0;
+        border-radius:999px;
+        font-family:inherit;
+        font-size:12px;
+        font-weight:600;
+        letter-spacing:.12em;
+        text-transform:uppercase;
+        padding:9px 20px;
+        min-height:42px;
+        cursor:pointer;
+      }
 
       /* ---------- Map ---------- */
-      .map-viewport{
+      #viewport{
+        flex:1 1 auto;
         position:relative;
-        overflow:hidden;
-        background:#e7dfcd;
-        border:1px solid var(--line);
-        height:min(74vh, 760px);
-        touch-action:none;
-        user-select:none;
-        -webkit-user-select:none;
-        cursor:grab;
+        overflow:auto;
+        background:#e9e3d3;
+        -webkit-overflow-scrolling:touch;
+        overscroll-behavior:contain;
       }
-      .map-viewport:active{ cursor:grabbing; }
-      .map-inner{
-        position:absolute;
-        left:0; top:0;
-        width:100%;
-        transform-origin:0 0;
-        will-change:transform;
+      #inner{
+        position:relative;
+        margin:0 auto;
       }
-      .map-inner img{
+      #inner img{
         display:block;
         width:100%;
         height:auto;
-        pointer-events:none;
       }
-      .poi{
+      .dot{
         position:absolute;
         transform:translate(-50%,-50%);
-        width:30px; height:30px;
-        min-height:30px;
+        width:26px; height:26px;
+        min-height:26px;
         border-radius:50%;
         border:2px solid #fff;
-        background:var(--poi);
-        color:#fff;
-        font-family:inherit;
-        font-size:13px;
-        font-weight:600;
-        line-height:1;
+        background:rgba(27,27,27,.82);
         padding:0;
         cursor:pointer;
-        box-shadow:0 1px 5px rgba(20,20,20,.35);
+        box-shadow:0 1px 5px rgba(20,20,20,.4);
         z-index:3;
       }
-      .poi.active{ background:var(--black); }
+      .dot::after{
+        content:"";
+        position:absolute;
+        left:50%; top:50%;
+        width:7px; height:7px;
+        border-radius:50%;
+        background:#fff;
+        transform:translate(-50%,-50%);
+      }
+      .dot.active{ background:var(--accent); }
       .room-ring{
         position:absolute;
         transform:translate(-50%,-50%);
-        width:44px; height:44px;
+        width:46px; height:46px;
         border-radius:50%;
-        border:3px solid #c8372d;
-        box-shadow:0 0 0 3px rgba(255,255,255,.75);
+        border:3px solid var(--accent);
+        box-shadow:0 0 0 3px rgba(255,255,255,.8);
         z-index:4;
         pointer-events:none;
         display:none;
         animation:pulse 1.2s ease-in-out infinite;
       }
       @keyframes pulse{
-        0%,100%{ box-shadow:0 0 0 3px rgba(255,255,255,.75), 0 0 0 0 rgba(200,55,45,.45); }
-        50%{ box-shadow:0 0 0 3px rgba(255,255,255,.75), 0 0 0 12px rgba(200,55,45,0); }
+        0%,100%{ box-shadow:0 0 0 3px rgba(255,255,255,.8), 0 0 0 0 rgba(179,64,47,.45); }
+        50%{ box-shadow:0 0 0 3px rgba(255,255,255,.8), 0 0 0 13px rgba(179,64,47,0); }
       }
-      .map-controls{
-        position:absolute;
-        right:10px; bottom:10px;
+
+      /* ---------- Zoom controls ---------- */
+      #controls{
+        position:fixed;
+        right:12px;
+        bottom:calc(12px + env(safe-area-inset-bottom, 0px));
         display:flex;
         flex-direction:column;
         gap:8px;
-        z-index:5;
+        z-index:25;
       }
-      .map-controls button{
-        width:42px; height:42px;
-        min-height:42px;
+      #controls button{
+        width:44px; height:44px;
+        min-height:44px;
         border-radius:50%;
         border:1px solid #b9b2a2;
-        background:rgba(251,248,241,.95);
+        background:rgba(251,248,241,.96);
         color:var(--ink);
         font-family:inherit;
-        font-size:20px;
+        font-size:21px;
         font-weight:600;
         line-height:1;
         padding:0;
         cursor:pointer;
-        box-shadow:0 1px 5px rgba(20,20,20,.2);
-      }
-      .map-hint{
-        text-align:center;
-        font-size:13px;
-        color:var(--ink-soft);
-        margin:10px 0 0;
+        box-shadow:0 1px 6px rgba(20,20,20,.25);
       }
 
       /* ---------- Info card ---------- */
-      .card{
-        display:none;
-        border:1px solid var(--line);
-        background:#fff;
-        padding:22px 22px 24px;
-        margin:22px 0 0;
+      #card{
+        position:fixed;
+        left:0; right:0;
+        bottom:0;
+        z-index:30;
+        background:var(--paper);
+        border-top:1px solid var(--line);
+        box-shadow:0 -6px 30px rgba(28,26,22,.18);
+        padding:20px 22px calc(20px + env(safe-area-inset-bottom, 0px));
+        transform:translateY(110%);
+        transition:transform .28s ease;
+        max-height:52dvh;
+        overflow:auto;
         text-align:center;
       }
-      .card.open{ display:block; }
-      .card h3{
-        margin:0 0 8px;
-        font-size:19px;
+      #card.open{ transform:translateY(0); }
+      #card h3{
+        margin:0 30px 6px;
+        font-size:18px;
         font-weight:600;
         letter-spacing:.04em;
       }
-      .card p{
-        margin:0 auto 8px;
-        font-size:15.5px;
-        line-height:1.6;
-        max-width:32em;
-      }
-      .card .hours{
+      #card p{
+        margin:0 auto 6px;
         font-size:15px;
-        line-height:1.75;
-        margin:6px 0 2px;
+        line-height:1.6;
+        max-width:34em;
       }
-      .menu-link{
-        display:inline-block;
-        margin:12px 4px 0;
-        background:var(--black);
-        color:#fff;
-        font-size:13px;
-        font-weight:600;
-        letter-spacing:.1em;
-        text-transform:uppercase;
-        text-decoration:underline;
-        text-underline-offset:3px;
-        padding:10px 20px;
-        line-height:1.3;
+      #card .hours{ font-size:14.5px; line-height:1.75; }
+      #card-close{
+        position:absolute;
+        top:10px; right:12px;
+        width:38px; height:38px;
+        min-height:38px;
+        border-radius:50%;
+        border:1px solid #b9b2a2;
+        background:#fff;
+        font-size:17px;
+        line-height:1;
+        cursor:pointer;
+        color:var(--ink);
       }
       .wa-link{
         display:inline-block;
-        margin-top:14px;
+        margin-top:10px;
         color:var(--black);
         font-size:13px;
         font-weight:600;
@@ -280,32 +250,55 @@
         text-transform:uppercase;
         text-decoration:underline;
         text-underline-offset:3px;
-        line-height:1.3;
       }
 
-      /* ---------- Places list ---------- */
-      .places{
-        border-top:1px solid var(--line);
-        margin-top:36px;
-        padding:32px 0 6px;
-        text-align:center;
+      /* ---------- Places drawer ---------- */
+      #drawer{
+        position:fixed;
+        top:0; right:0;
+        width:min(330px, 88vw);
+        height:100dvh;
+        background:var(--paper);
+        border-left:1px solid var(--line);
+        box-shadow:-8px 0 30px rgba(28,26,22,.18);
+        z-index:40;
+        transform:translateX(105%);
+        transition:transform .28s ease;
+        display:flex;
+        flex-direction:column;
       }
-      .places ul{
-        list-style:none;
-        margin:6px 0 0;
-        padding:0;
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:2px 18px;
-        text-align:left;
-      }
-      @media (max-width:480px){
-        .places ul{ grid-template-columns:1fr; }
-      }
-      .places li button{
+      #drawer.open{ transform:translateX(0); }
+      #drawer header{
         display:flex;
         align-items:center;
-        gap:10px;
+        justify-content:space-between;
+        padding:16px 18px 10px;
+      }
+      #drawer h2{
+        margin:0;
+        font-size:15px;
+        font-weight:600;
+        letter-spacing:.14em;
+        text-transform:uppercase;
+      }
+      #drawer-close{
+        width:38px; height:38px;
+        min-height:38px;
+        border-radius:50%;
+        border:1px solid #b9b2a2;
+        background:#fff;
+        font-size:17px;
+        cursor:pointer;
+        color:var(--ink);
+      }
+      #places-list{
+        list-style:none;
+        margin:0;
+        padding:0 18px 24px;
+        overflow:auto;
+      }
+      #places-list button{
+        display:block;
         width:100%;
         background:none;
         border:0;
@@ -314,378 +307,280 @@
         font-size:15px;
         font-weight:500;
         color:var(--ink);
-        padding:9px 2px;
+        padding:11px 2px;
         cursor:pointer;
         text-align:left;
+        min-height:44px;
       }
-      .places .num{
-        flex:0 0 auto;
-        width:24px; height:24px;
-        border-radius:50%;
-        background:var(--poi);
-        color:#fff;
-        font-size:12px;
-        font-weight:600;
-        display:flex;
-        align-items:center;
-        justify-content:center;
+      #scrim{
+        position:fixed;
+        inset:0;
+        background:rgba(20,18,14,.35);
+        z-index:35;
+        opacity:0;
+        pointer-events:none;
+        transition:opacity .28s ease;
       }
-
-      footer{
-        border-top:1px solid var(--line);
-        margin-top:40px;
-        padding-top:36px;
-        text-align:center;
-      }
-      .mantra{
-        font-style:italic;
-        font-weight:700;
-        font-size:15.5px;
-        letter-spacing:.05em;
-        line-height:2;
-        margin:0;
-      }
-      #snow{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+      #scrim.on{ opacity:1; pointer-events:auto; }
     </style>
   </head>
   <body>
-    <div class="page">
 
-      <header>
-        <p class="brand">PAPAYA 102</p>
-        <p class="byline">BY PAPAYA PLAYA PROJECT</p>
-        <h1 class="bar">Property Map</h1>
-        <p class="intro">Explore Papaya Playa Project: tap a numbered point on the map, pinch or use the buttons to zoom, and find your room.</p>
-        <a class="back-link" href="index.html">&larr; Back to Papaya 102</a>
-      </header>
-
-      <main>
-        <div class="finder">
-          <label for="room-input">Find your room</label>
-          <div class="finder-row">
-            <input id="room-input" list="room-list" placeholder="e.g. 214, 327 or K" autocomplete="off" />
-            <datalist id="room-list"></datalist>
-            <button type="button" id="room-go">Find</button>
-          </div>
-        </div>
-
-        <div class="map-viewport" id="viewport">
-          <div class="map-inner" id="map-inner">
-            <img src="mapa-ppp.jpg" alt="Illustrated map of Papaya Playa Project with 16 numbered points of interest and all rooms." />
-            <div class="room-ring" id="room-ring"></div>
-          </div>
-          <div class="map-controls">
-            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-            <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-            <button type="button" id="zoom-reset" aria-label="Reset view">&#8634;</button>
-          </div>
-        </div>
-        <p class="map-hint">Drag to move &middot; pinch or scroll to zoom &middot; tap a number for details</p>
-
-        <div class="card" id="card">
-          <h3 id="card-title"></h3>
-          <p id="card-text"></p>
-          <div id="card-extra"></div>
-        </div>
-
-        <section class="places">
-          <h2 class="bar">Places</h2>
-          <ul id="places-list"></ul>
-        </section>
-      </main>
-
-      <footer>
-        <p class="mantra">TAKE YOUR TIME. EMBRACE THE SURROUNDINGS.<br />MAKE EVERY MOMENT YOUR OWN.</p>
-      </footer>
-
+    <div id="topbar">
+      <div class="brand-row">
+        <p class="brand">PAPAYA PLAYA PROJECT<small>PROPERTY MAP · TULUM</small></p>
+        <button type="button" id="places-btn">Places</button>
+      </div>
+      <div class="finder-row">
+        <input id="room-input" list="room-list" placeholder="Find your room or a place — e.g. 214, K, Temazcal" autocomplete="off" />
+        <datalist id="room-list"></datalist>
+        <button type="button" id="room-go">Find</button>
+      </div>
     </div>
+
+    <div id="viewport">
+      <div id="inner">
+        <img src="mapa-habitaciones.svg" alt="Illustrated map of Papaya Playa Project: beach, beach club, restaurant, pools, jungle and all rooms." />
+        <div class="room-ring" id="room-ring"></div>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zoom-reset" aria-label="Reset view">&#8634;</button>
+    </div>
+
+    <div id="card">
+      <button type="button" id="card-close" aria-label="Close">&#10005;</button>
+      <h3 id="card-title"></h3>
+      <p id="card-text"></p>
+      <div id="card-extra"></div>
+    </div>
+
+    <div id="scrim"></div>
+    <aside id="drawer">
+      <header>
+        <h2>Places</h2>
+        <button type="button" id="drawer-close" aria-label="Close">&#10005;</button>
+      </header>
+      <ul id="places-list"></ul>
+    </aside>
 
     <script>
       (function () {
         var WA = 'https://wa.me/529842346562';
-        var POIS = [
-          { n: 1,  name: 'Star Collector',        x: 44.1, y: 83.5, text: 'Beachfront deck at the south end of the beach — a gathering point to enjoy the sea and the sunset.' },
-          { n: 2,  name: 'Front Desk',            x: 72.8, y: 71.4, text: 'Reception. Our hospitality team is here to assist you with anything you need during your stay.', wa: 'Hello! I need assistance, please.' },
-          { n: 3,  name: 'Market',                x: 64.9, y: 61.2, text: 'Our artisan market: local crafts, design pieces and everyday essentials.' },
-          { n: 4,  name: 'Jungler',               x: 61.7, y: 56.9, text: 'Our open-air jungle gym and training space, surrounded by nature.' },
-          { n: 5,  name: 'Chapel',                x: 37.8, y: 95.5, text: 'A quiet beachfront space for ceremonies and intimate celebrations.' },
-          { n: 6,  name: 'Gratitude Tree',        x: 74.0, y: 55.0, text: 'A symbolic tree at the heart of the property — a meeting point and a place to give thanks.' },
-          { n: 7,  name: 'Main Pool',             x: 43.8, y: 61.5, text: 'The main swimming pool, just steps from the beach.' },
-          { n: 8,  name: 'Cenote Experience',     x: 74.4, y: 43.2, text: 'Our cenote experience in the jungle — a refreshing encounter with the sacred waters of the Maya world.' },
-          { n: 9,  name: 'Boutique',              x: 67.8, y: 46.5, text: 'Beachwear, local design and souvenirs to take a piece of Tulum home.' },
-          { n: 10, name: 'Coffee Shop',           x: 62.8, y: 49.3, text: 'Coffee and light bites to start the day or take a break in the shade.' },
-          { n: 11, name: 'Restaurante',           x: 46.6, y: 49.8, text: 'Thoughtfully prepared cuisine in an exceptional beachfront setting.', hours: 'Breakfast: 7:30AM – 12:00PM<br />Lunch: 12:30PM – 6:00PM<br />Dinner: 6:30PM – 10:30PM' },
-          { n: 12, name: 'Dance Floor',           x: 45.5, y: 57.1, text: 'Where our celebrations come alive — home of the Saturday Celebration and our full moon gatherings.' },
-          { n: 13, name: 'Cava',                  x: 52.2, y: 48.2, text: 'Our wine cava, an intimate spot by the beach. Ask at Front Desk about tastings.' },
-          { n: 14, name: 'Roca Beach Club & Pool', x: 45.2, y: 25.6, text: 'A private seaside retreat with exclusive beach access, a swimming pool, complimentary beach towels and dedicated food and beverage service.' },
-          { n: 15, name: 'Casa Palapa',           x: 46.8, y: 96.7, text: 'A beachfront house at the south end of the property, by the Chapel.' },
-          { n: 16, name: 'Casa Wellness',         x: 71.5, y: 5.9,  text: 'Our wellness house: massages, restorative rituals and personalized holistic treatments.', wa: "Hello! I'd like to book a massage, please." }
+        var PLACES = [
+          { name: 'Oceanfront Yoga', x: 5.4, y: 39.5, text: 'Yoga deck facing the ocean, at the west end of the beach.' },
+          { name: 'Deck Madera', x: 12.4, y: 37.1, text: 'Beachfront wooden deck.' },
+          { name: 'Star Collector', x: 16.9, y: 46.8, text: 'Beachfront deck — a gathering point to enjoy the sea and the sunset.' },
+          { name: 'Casa Palapa', x: 4.5, y: 50.8, text: 'Beachfront casa at the west end of the property.' },
+          { name: 'Casa Viento', x: 9.1, y: 50.6, text: 'Beachfront casa.' },
+          { name: 'Casa Árbol', x: 13.6, y: 51.1, text: 'Beachfront casa.' },
+          { name: 'Casa Madera', x: 21.4, y: 49.1, text: 'Beachfront casa.' },
+          { name: 'Casa Arena', x: 29.5, y: 45.1, text: 'Beachfront casa.' },
+          { name: 'Casa Coco', x: 33.6, y: 45.3, text: 'Beachfront casa.' },
+          { name: 'Casa Palma', x: 36.8, y: 46.8, text: 'Beachfront casa.' },
+          { name: 'Guest Pool', x: 41.3, y: 43.7, text: 'Swimming pool for hotel guests, by the beach.' },
+          { name: 'Wine Bar', x: 52.4, y: 47.4, text: 'Wines and drinks on the beach, by the Beach Club.' },
+          { name: 'Beach Club & Restaurant', x: 48.4, y: 54.3, text: 'Beachfront restaurant and beach club: exclusive beach access, swimming pool, complimentary towels and dedicated food and beverage service.', hours: 'Breakfast: 7:30AM – 12:00PM<br />Lunch: 12:30PM – 6:00PM<br />Dinner: 6:30PM – 10:30PM' },
+          { name: 'Prana Juice & Coffee Bar', x: 48.8, y: 64.8, text: 'Fresh juices, coffee and light bites.' },
+          { name: 'Art Walk', x: 40.8, y: 67.5, text: 'A path through the jungle with art along the way.' },
+          { name: 'Front Desk', x: 37.1, y: 77.0, text: 'Reception. Our hospitality team is here to assist you with anything you need during your stay.', wa: 'Hello! I need assistance, please.' },
+          { name: 'Hotel Guest Entrance & Parking', x: 33.5, y: 88.5, text: 'Entrance and parking for hotel guests, on the road side.' },
+          { name: 'Beach Club Entrance', x: 45.5, y: 88.5, text: 'Entrance to the Beach Club, on the road side.' },
+          { name: 'Sian Kite School', x: 64.3, y: 45.7, text: 'Kitesurf school on the beach.' },
+          { name: 'Cocodrilo Beach & Pool', x: 72.5, y: 46.7, text: 'Beach and pool area on the east side of the property.' },
+          { name: 'Jungle Deck', x: 60.4, y: 59.5, text: 'A deck in the jungle for activities and gatherings.' },
+          { name: 'Melipona & Plant Nursery', x: 75.8, y: 74.7, text: 'Native melipona bees and our plant nursery.' },
+          { name: 'Theatre', x: 82.3, y: 82.1, text: 'Open-air theatre for performances and gatherings.' },
+          { name: 'Beach Bar', x: 84.7, y: 51.8, text: 'Drinks right on the beach, at the east end.' },
+          { name: 'Temazcal', x: 95.4, y: 76.2, text: 'Ancestral Mayan steam ceremony of renewal and reconnection. Available upon request, at an additional charge.', wa: "Hello! I'd like to book the temazcal, please." }
         ];
+        function zone(num) {
+          var n = parseInt(num, 10);
+          if (!isNaN(n)) {
+            if (n >= 12 && n <= 20) return 'East end of the property, near the Theatre and the Temazcal.';
+            if (n >= 21 && n <= 29) return 'East area, by Cocodrilo Beach & Pool.';
+            if (n >= 30 && n <= 39) return 'East end, along the beach path.';
+            if (n === 40 || n === 41 || n === 42 || n === 43) return 'Near Cocodrilo Beach & Pool.';
+            if (n >= 319 && n <= 325) return 'East jungle, near the Theatre.';
+            if (n >= 326 && n <= 334) return 'Central-east jungle, by the Jungle Deck.';
+            if (n >= 81 && n <= 83) return 'By the Guest Pool and the Beach Club.';
+            if (n >= 99 && n <= 103) return 'West area, near Star Collector.';
+            if (n >= 212 && n <= 214) return 'West-central garden.';
+            if (n >= 401 && n <= 414) return 'Central garden, between the Art Walk and Front Desk.';
+          }
+          return 'Beachfront row, by the Wine Bar and the Jungle Deck.';
+        }
         var ROOMS = {
-          '102': [44.4, 77.2, 'South garden, near Star Collector (1).'],
-          '103': [44.3, 79.1, 'South garden, near Star Collector (1).'],
-          '212': [50.8, 73.5, 'South-central garden, between Star Collector (1) and Front Desk (2).'],
-          '213': [53.0, 75.6, 'South-central garden, between Star Collector (1) and Front Desk (2).'],
-          '214': [54.1, 77.7, 'South-central garden, between Star Collector (1) and Front Desk (2).'],
-          '320': [72.8, 12.9, 'North end of the property, near Casa Wellness (16).'],
-          '321': [71.6, 15.4, 'North end of the property, near Casa Wellness (16).'],
-          '322': [68.8, 17.6, 'North end of the property, near Casa Wellness (16).'],
-          '323': [67.1, 19.2, 'North end of the property, near Casa Wellness (16).'],
-          '324': [65.3, 19.6, 'North end of the property, near Casa Wellness (16).'],
-          '325': [66.0, 21.2, 'North end of the property, near Casa Wellness (16).'],
-          '326': [64.4, 21.4, 'North end of the property, near Casa Wellness (16).'],
-          '327': [65.0, 23.3, 'North end of the property, near Casa Wellness (16).'],
-          '328': [60.3, 24.7, 'Jungle casitas, in the north-central area of the property.'],
-          '329': [59.3, 26.8, 'Jungle casitas, in the north-central area of the property.'],
-          '330': [59.9, 30.7, 'Jungle casitas, in the north-central area of the property.'],
-          '331': [59.8, 32.4, 'Jungle casitas, in the north-central area of the property.'],
-          '332': [59.7, 34.0, 'Jungle casitas, in the north-central area of the property.'],
-          '333': [59.4, 35.7, 'Jungle casitas, in the north-central area of the property.'],
-          '334': [58.6, 37.3, 'Jungle casitas, in the north-central area of the property.'],
-          '81':  [56.2, 55.8, 'By the Main Pool (7) and the Dance Floor (12).'],
-          '82':  [53.9, 58.8, 'By the Main Pool (7) and the Dance Floor (12).'],
-          '83':  [52.5, 61.8, 'By the Main Pool (7) and the Dance Floor (12).'],
-          '401': [61.1, 62.4, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '402': [59.4, 65.5, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '404': [59.5, 68.6, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '405': [60.6, 71.4, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '406': [64.3, 73.3, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '407': [64.0, 74.8, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '408': [63.6, 77.9, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '409': [63.6, 80.1, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '412': [59.4, 84.1, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '413': [65.7, 68.6, 'Central garden, between the Market (3) and Front Desk (2).'],
-          '414': [55.0, 80.4, 'Central garden, between the Market (3) and Front Desk (2).'],
-          'A': [51.9, 46.2, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'B': [52.0, 44.2, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'C': [52.1, 41.6, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'D': [50.3, 38.6, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'E': [53.5, 36.7, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'F': [52.6, 34.5, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'G': [53.2, 32.6, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'H': [53.8, 30.5, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'I': [54.4, 28.7, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'J': [55.2, 26.9, 'Beachfront row, by the Moon Deck and the Cava (13).'],
-          'K': [56.3, 25.0, 'Beachfront row, by the Moon Deck and the Cava (13).']
+          '99': [23.8, 47.5], '102': [25.4, 43.3], '103': [23.6, 43.3],
+          '212': [28.2, 51.3], '213': [26.8, 53.4], '214': [24.8, 54.5],
+          '414': [22.0, 55.5], '411': [19.7, 57.8], '412': [17.7, 59.6],
+          '409': [21.8, 63.1], '408': [23.8, 63.3], '407': [26.6, 63.4], '406': [29.2, 64.0],
+          '405': [31.1, 61.0], '413': [33.5, 64.5], '404': [33.5, 59.4], '402': [36.2, 59.5], '401': [38.5, 60.2],
+          '83': [39.4, 52.8], '82': [41.8, 54.1], '81': [43.8, 55.5],
+          'A': [53.6, 51.4], 'B': [55.4, 51.4], 'C': [57.1, 51.7], 'D': [59.4, 48.5], 'E': [62.0, 52.1],
+          'F': [63.6, 51.9], 'G': [65.2, 51.8], 'H': [67.1, 51.4], 'I': [68.8, 51.1], 'J': [70.8, 53.7], 'K': [72.5, 54.7],
+          '334': [63.9, 58.1], '333': [65.6, 58.3], '332': [67.1, 58.4], '331': [68.7, 58.2], '330': [70.3, 58.2],
+          '329': [73.0, 57.8], '328': [74.3, 59.6], '327': [78.3, 63.4], '326': [79.8, 62.6],
+          '324': [81.6, 65.7], '323': [82.2, 67.5], '322': [83.0, 69.9], '321': [86.1, 72.6], '320': [88.0, 72.8], '319': [89.6, 75.2], '325': [80.9, 70.1],
+          '40': [79.6, 57.9], '41': [78.6, 56.2], '42': [74.7, 61.4], '43': [75.9, 60.4],
+          '21': [80.8, 58.3], '22': [81.2, 59.8], '23': [81.7, 61.0], '24': [82.4, 62.3], '25': [82.5, 63.6],
+          '26': [83.1, 59.8], '27': [83.2, 57.4], '28': [85.8, 56.7], '29': [86.6, 57.0],
+          '30': [86.3, 59.5], '31': [87.2, 60.2], '32': [88.4, 60.4], '33': [89.6, 60.0],
+          '34': [91.4, 63.3], '35': [92.5, 63.1], '36': [93.8, 61.1], '37': [94.9, 61.7], '38': [95.8, 63.7], '39': [96.9, 64.5],
+          '12': [84.1, 66.9], '13': [86.2, 67.7], '14': [87.2, 68.4], '15': [88.7, 68.5], '16': [89.9, 68.7],
+          '17': [91.4, 68.6], '18': [93.0, 68.9], '19': [94.6, 69.9], '20': [95.9, 69.5]
         };
 
         var viewport = document.getElementById('viewport');
-        var inner = document.getElementById('map-inner');
+        var inner = document.getElementById('inner');
         var ring = document.getElementById('room-ring');
         var card = document.getElementById('card');
         var cardTitle = document.getElementById('card-title');
         var cardText = document.getElementById('card-text');
         var cardExtra = document.getElementById('card-extra');
+        var RATIO = 374.981 / 770.961;
+        var zoom = 1, initZoom = 1;
 
-        var scale = 1, tx = 0, ty = 0;
-        var IMG_RATIO = 2860 / 1520;
-
-        function imgW() { return viewport.clientWidth; }
-        function imgH() { return viewport.clientWidth * IMG_RATIO; }
-        function clamp() {
-          var w = imgW() * scale, h = imgH() * scale;
+        function applyWidth() { inner.style.width = (zoom * 100) + '%'; }
+        function goTo(fx, fy, z) {
+          if (z) { zoom = Math.min(6, Math.max(1, z)); applyWidth(); }
+          var w = inner.offsetWidth, h = inner.offsetHeight;
+          viewport.scrollLeft = fx * w - viewport.clientWidth / 2;
+          viewport.scrollTop = fy * h - viewport.clientHeight / 2;
+        }
+        function zoomAround(zNew, ax, ay) {
+          var fx = (viewport.scrollLeft + ax) / inner.offsetWidth;
+          var fy = (viewport.scrollTop + ay) / inner.offsetHeight;
+          zoom = Math.min(6, Math.max(1, zNew));
+          applyWidth();
+          viewport.scrollLeft = fx * inner.offsetWidth - ax;
+          viewport.scrollTop = fy * inner.offsetHeight - ay;
+        }
+        function fitZoom() {
           var vw = viewport.clientWidth, vh = viewport.clientHeight;
-          tx = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, tx));
-          ty = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, ty));
+          return Math.min(vh / (vw * RATIO), 4);
         }
-        function apply() {
-          clamp();
-          inner.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
-        }
-        function zoomTo(px, py, target) {
-          scale = target;
-          tx = viewport.clientWidth / 2 - (px / 100) * imgW() * scale;
-          ty = viewport.clientHeight / 2 - (py / 100) * imgH() * scale;
-          apply();
+        function resetView() {
+          initZoom = Math.max(1, fitZoom());
+          goTo(0.48, 0.50, initZoom);
         }
 
-        /* ----- POI markers + list ----- */
-        var poiBtns = {};
-        function clearActive() {
-          for (var k in poiBtns) poiBtns[k].classList.remove('active');
-        }
+        /* ----- Card ----- */
         function showCard(title, text, extraHtml) {
           cardTitle.textContent = title;
           cardText.innerHTML = text;
           cardExtra.innerHTML = extraHtml || '';
           card.classList.add('open');
         }
-        function openPoi(p, move) {
+        function hideCard() { card.classList.remove('open'); }
+        document.getElementById('card-close').addEventListener('click', hideCard);
+
+        /* ----- Places ----- */
+        var dotBtns = [];
+        function clearActive() { dotBtns.forEach(function (b) { b.classList.remove('active'); }); }
+        function openPlace(p, move) {
           clearActive();
-          if (poiBtns[p.n]) poiBtns[p.n].classList.add('active');
+          if (p._btn) p._btn.classList.add('active');
           ring.style.display = 'none';
           var extra = '';
           if (p.hours) extra += '<p class="hours">' + p.hours + '</p>';
-          if (p.wa) {
-            extra += '<span style="display:block"><a class="wa-link" href="' + WA + '?text=' + encodeURIComponent(p.wa) + '" target="_blank" rel="noopener">WhatsApp 984 234 6562</a></span>';
-          }
-          showCard(p.n + ' · ' + p.name, p.text, extra);
-          if (move) zoomTo(p.x, p.y, Math.max(scale, 1.9));
+          if (p.wa) extra += '<a class="wa-link" href="' + WA + '?text=' + encodeURIComponent(p.wa) + '" target="_blank" rel="noopener">WhatsApp 984 234 6562</a>';
+          showCard(p.name, p.text, extra);
+          if (move) goTo(p.x / 100, p.y / 100, Math.max(zoom, 2.2));
         }
-        POIS.forEach(function (p) {
+        PLACES.forEach(function (p) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.className = 'poi';
-          b.textContent = p.n;
+          b.className = 'dot';
           b.style.left = p.x + '%';
           b.style.top = p.y + '%';
           b.setAttribute('aria-label', p.name);
-          b.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            openPoi(p, true);
-          });
+          b.addEventListener('click', function () { openPlace(p, false); });
           inner.appendChild(b);
-          poiBtns[p.n] = b;
+          p._btn = b;
+          dotBtns.push(b);
         });
+        var drawer = document.getElementById('drawer');
+        var scrim = document.getElementById('scrim');
+        function openDrawer() { drawer.classList.add('open'); scrim.classList.add('on'); }
+        function closeDrawer() { drawer.classList.remove('open'); scrim.classList.remove('on'); }
+        document.getElementById('places-btn').addEventListener('click', openDrawer);
+        document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+        scrim.addEventListener('click', closeDrawer);
         var list = document.getElementById('places-list');
-        POIS.forEach(function (p) {
+        PLACES.forEach(function (p) {
           var li = document.createElement('li');
           var b = document.createElement('button');
           b.type = 'button';
-          b.innerHTML = '<span class="num">' + p.n + '</span><span></span>';
-          b.lastChild.textContent = p.name;
-          b.addEventListener('click', function () {
-            openPoi(p, true);
-            viewport.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          });
+          b.textContent = p.name;
+          b.addEventListener('click', function () { closeDrawer(); openPlace(p, true); });
           li.appendChild(b);
           list.appendChild(li);
         });
 
-        /* ----- Room finder ----- */
+        /* ----- Finder ----- */
         var datalist = document.getElementById('room-list');
         Object.keys(ROOMS).forEach(function (k) {
-          var o = document.createElement('option');
-          o.value = k;
-          datalist.appendChild(o);
+          var o = document.createElement('option'); o.value = k; datalist.appendChild(o);
+        });
+        PLACES.forEach(function (p) {
+          var o = document.createElement('option'); o.value = p.name; datalist.appendChild(o);
         });
         var input = document.getElementById('room-input');
-        function findRoom() {
+        function find() {
           var q = (input.value || '').trim().toUpperCase();
           if (!q) return;
-          var poiMatch = null;
-          POIS.forEach(function (p) {
-            if (p.name.toUpperCase().indexOf(q) === 0) poiMatch = p;
-          });
-          if (poiMatch) { openPoi(poiMatch, true); return; }
           var r = ROOMS[q];
-          clearActive();
           if (r) {
+            clearActive();
             ring.style.left = r[0] + '%';
             ring.style.top = r[1] + '%';
             ring.style.display = 'block';
-            showCard('Room ' + q, r[2] + ' The red circle marks its location on the map.');
-            zoomTo(r[0], r[1], 2.6);
-          } else {
-            ring.style.display = 'none';
-            showCard('Room ' + q, 'We could not locate that room on this map. Our Front Desk team (point 2) will gladly walk you there.');
-            zoomTo(72.8, 71.4, 1.9);
+            showCard('Room ' + q, zone(q) + ' The red circle marks its location on the map.');
+            goTo(r[0] / 100, r[1] / 100, 3);
+            return;
           }
+          var match = null;
+          PLACES.forEach(function (p) {
+            var name = p.name.toUpperCase();
+            if (!match && (name.indexOf(q) === 0 || name.indexOf(q) !== -1)) match = p;
+          });
+          if (match) { openPlace(match, true); return; }
+          ring.style.display = 'none';
+          showCard('Not found', 'We could not locate “' + q + '” on this map. Our Front Desk team will gladly walk you there.');
+          var fd = PLACES[15];
+          goTo(fd.x / 100, fd.y / 100, 2.2);
         }
-        document.getElementById('room-go').addEventListener('click', findRoom);
+        document.getElementById('room-go').addEventListener('click', find);
         input.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter') { ev.preventDefault(); findRoom(); }
+          if (ev.key === 'Enter') { ev.preventDefault(); find(); }
         });
 
-        /* ----- Pan & zoom ----- */
-        var pointers = {};
-        var lastDist = 0, lastX = 0, lastY = 0, moved = false;
-        viewport.addEventListener('pointerdown', function (ev) {
-          pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-          viewport.setPointerCapture(ev.pointerId);
-          lastX = ev.clientX; lastY = ev.clientY; moved = false;
-          if (Object.keys(pointers).length === 2) {
-            var pts = Object.values(pointers);
-            lastDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-          }
+        /* ----- Zoom controls ----- */
+        document.getElementById('zoom-in').addEventListener('click', function () {
+          zoomAround(zoom * 1.4, viewport.clientWidth / 2, viewport.clientHeight / 2);
         });
-        viewport.addEventListener('pointermove', function (ev) {
-          if (!pointers[ev.pointerId]) return;
-          pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-          var count = Object.keys(pointers).length;
-          if (count === 1) {
-            var dx = ev.clientX - lastX, dy = ev.clientY - lastY;
-            if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-            tx += dx; ty += dy;
-            lastX = ev.clientX; lastY = ev.clientY;
-            apply();
-          } else if (count === 2) {
-            var pts = Object.values(pointers);
-            var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-            var rect = viewport.getBoundingClientRect();
-            var cx = (pts[0].x + pts[1].x) / 2 - rect.left;
-            var cy = (pts[0].y + pts[1].y) / 2 - rect.top;
-            if (lastDist > 0) zoomAt(cx, cy, scale * (dist / lastDist));
-            lastDist = dist;
-            moved = true;
-          }
+        document.getElementById('zoom-out').addEventListener('click', function () {
+          zoomAround(zoom / 1.4, viewport.clientWidth / 2, viewport.clientHeight / 2);
         });
-        function endPointer(ev) {
-          delete pointers[ev.pointerId];
-          lastDist = 0;
-        }
-        viewport.addEventListener('pointerup', endPointer);
-        viewport.addEventListener('pointercancel', endPointer);
-        function zoomAt(cx, cy, newScale) {
-          newScale = Math.min(4.5, Math.max(1, newScale));
-          var wx = (cx - tx) / scale, wy = (cy - ty) / scale;
-          scale = newScale;
-          tx = cx - wx * scale;
-          ty = cy - wy * scale;
-          apply();
-        }
+        document.getElementById('zoom-reset').addEventListener('click', resetView);
         viewport.addEventListener('wheel', function (ev) {
           ev.preventDefault();
           var rect = viewport.getBoundingClientRect();
-          var factor = ev.deltaY < 0 ? 1.12 : 0.89;
-          zoomAt(ev.clientX - rect.left, ev.clientY - rect.top, scale * factor);
+          zoomAround(zoom * (ev.deltaY < 0 ? 1.15 : 0.87), ev.clientX - rect.left, ev.clientY - rect.top);
         }, { passive: false });
-        document.getElementById('zoom-in').addEventListener('click', function () {
-          zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, scale * 1.35);
+        viewport.addEventListener('dblclick', function (ev) {
+          var rect = viewport.getBoundingClientRect();
+          if (zoom >= 2.8) resetView();
+          else zoomAround(2.8, ev.clientX - rect.left, ev.clientY - rect.top);
         });
-        document.getElementById('zoom-out').addEventListener('click', function () {
-          zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, scale / 1.35);
-        });
-        document.getElementById('zoom-reset').addEventListener('click', function () {
-          scale = 1; tx = 0; ty = 0; apply();
-        });
-        window.addEventListener('resize', apply);
-        apply();
-      })();
-    </script>
-    <canvas id="snow" aria-hidden="true"></canvas>
-    <script>
-      (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var c = document.getElementById('snow');
-        if (!c) return;
-        var ctx = c.getContext('2d');
-        var W, H, flakes = [];
-        var DPR = Math.min(window.devicePixelRatio || 1, 2);
-        function resize() {
-          W = window.innerWidth; H = window.innerHeight;
-          c.width = W * DPR; c.height = H * DPR;
-          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-          var n = Math.min(70, Math.floor(W / 16));
-          flakes = [];
-          for (var i = 0; i < n; i++) flakes.push({ x: Math.random()*W, y: Math.random()*H, r: 0.8 + Math.random()*1.6, s: 0.15 + Math.random()*0.35, a: 0.15 + Math.random()*0.22, p: Math.random()*Math.PI*2, ps: 0.002 + Math.random()*0.006 });
-        }
-        function tick() {
-          ctx.clearRect(0, 0, W, H);
-          ctx.fillStyle = '#7d8c9c';
-          for (var i = 0; i < flakes.length; i++) {
-            var f = flakes[i];
-            f.y += f.s; f.p += f.ps; f.x += Math.sin(f.p) * 0.3;
-            if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-            if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
-            ctx.globalAlpha = f.a;
-            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-          requestAnimationFrame(tick);
-        }
-        window.addEventListener('resize', resize);
-        resize(); tick();
+
+        window.addEventListener('resize', function () { /* keep position */ });
+        window.addEventListener('load', resetView);
+        resetView();
       })();
     </script>
   </body>
