@@ -137,21 +137,12 @@
         width:26px; height:26px;
         min-height:26px;
         border-radius:50%;
-        border:2px solid #fff;
-        background:rgba(27,27,27,.82);
+        border:2px solid rgba(255,255,255,.5);
+        background:transparent;
         padding:0;
         cursor:pointer;
-        box-shadow:0 1px 5px rgba(20,20,20,.4);
+        box-shadow:0 1px 4px rgba(20,20,20,.25);
         z-index:3;
-      }
-      .dot::after{
-        content:"";
-        position:absolute;
-        left:50%; top:50%;
-        width:7px; height:7px;
-        border-radius:50%;
-        background:#fff;
-        transform:translate(-50%,-50%);
       }
       .dot.active{ background:var(--accent); }
       .room-ring{
