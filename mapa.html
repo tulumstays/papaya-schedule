@@ -383,7 +383,7 @@
           { name: 'Guest Pool', x: 47.4, y: 44.2, text: 'Swimming pool for hotel guests, by the beach.' },
           { name: 'Wine Bar', x: 57.0, y: 47.6, text: 'Wines and drinks on the beach, by the Beach Club.' },
           { name: 'Jungle Deck', x: 64.3, y: 59.2, text: 'A deck in the jungle for activities and gatherings.' },
-          { name: 'Front Desk', x: 43.9, y: 77.1, text: 'Reception. Our hospitality team is here to assist you with anything you need during your stay.', wa: 'Hello! I need assistance, please.' },
+          { name: 'Front Desk', x: 43.9, y: 77.1, text: 'Reception. Our hospitality team is here to assist you with anything you need during your stay.', wa: 'Hello! I need assistance, please.', maps: 'https://www.google.com/maps/search/?api=1&query=20.182296%2C-87.444401' },
           { name: 'Hotel Guest Entrance & Parking', x: 40.4, y: 87.2, text: 'Entrance and parking for hotel guests, on the road side.' },
           { name: 'Beach Club Entrance', x: 8.5, y: 87.2, text: 'Entrance to the Beach Club, on the road side.' },
           { name: 'Entrance', x: 51.1, y: 87.3, text: 'Main entrance to the property, on the road side.' },
@@ -482,6 +482,7 @@
           var extra = '';
           if (p.hours) extra += '<p class="hours">' + p.hours + '</p>';
           if (p.wa) extra += '<a class="wa-link" href="' + WA + '?text=' + encodeURIComponent(p.wa) + '" target="_blank" rel="noopener">WhatsApp 984 234 6562</a>';
+          if (p.maps) extra += '<a class="wa-link" href="' + p.maps + '" target="_blank" rel="noopener">Open in Maps</a>';
           showCard(p.name, p.text, extra);
           if (move) goTo(p.x / 100, p.y / 100, Math.max(zoom, 2.2));
         }
