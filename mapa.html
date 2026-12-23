@@ -414,7 +414,7 @@
           { n: 8,  name: 'Cenote Experience',     x: 74.4, y: 43.2, text: 'Our cenote experience in the jungle — a refreshing encounter with the sacred waters of the Maya world.' },
           { n: 9,  name: 'Boutique',              x: 67.8, y: 46.5, text: 'Beachwear, local design and souvenirs to take a piece of Tulum home.' },
           { n: 10, name: 'Coffee Shop',           x: 62.8, y: 49.3, text: 'Coffee and light bites to start the day or take a break in the shade.' },
-          { n: 11, name: 'Restaurante',           x: 46.6, y: 49.8, text: 'Thoughtfully prepared cuisine in an exceptional beachfront setting.', hours: 'Breakfast: 7:30AM – 12:00PM<br />Lunch: 12:30PM – 6:00PM<br />Dinner: 6:30PM – 10:30PM', menus: true },
+          { n: 11, name: 'Restaurante',           x: 46.6, y: 49.8, text: 'Thoughtfully prepared cuisine in an exceptional beachfront setting.', hours: 'Breakfast: 7:30AM – 12:00PM<br />Lunch: 12:30PM – 6:00PM<br />Dinner: 6:30PM – 10:30PM' },
           { n: 12, name: 'Dance Floor',           x: 45.5, y: 57.1, text: 'Where our celebrations come alive — home of the Saturday Celebration and our full moon gatherings.' },
           { n: 13, name: 'Cava',                  x: 52.2, y: 48.2, text: 'Our wine cava, an intimate spot by the beach. Ask at Front Desk about tastings.' },
           { n: 14, name: 'Roca Beach Club & Pool', x: 45.2, y: 25.6, text: 'A private seaside retreat with exclusive beach access, a swimming pool, complimentary beach towels and dedicated food and beverage service.' },
@@ -516,12 +516,6 @@
           ring.style.display = 'none';
           var extra = '';
           if (p.hours) extra += '<p class="hours">' + p.hours + '</p>';
-          if (p.menus) {
-            extra += '<a class="menu-link" href="menu-desayunos.html">Breakfast Menu</a>' +
-                     '<a class="menu-link" href="menu-lunch.html">Lunch Menu</a>' +
-                     '<a class="menu-link" href="menu-dinner.html">Dinner Menu</a>' +
-                     '<a class="menu-link" href="menu-cocteleria.html">Cocktail Menu</a>';
-          }
           if (p.wa) {
             extra += '<span style="display:block"><a class="wa-link" href="' + WA + '?text=' + encodeURIComponent(p.wa) + '" target="_blank" rel="noopener">WhatsApp 984 234 6562</a></span>';
           }
