@@ -373,7 +373,7 @@
           { name: 'Beach Club & Restaurant', x: 5.4, y: 41.1, text: 'Our beach club and restaurant, at the west end of the beach.', hours: 'Breakfast: 7:30AM – 12:00PM<br />Lunch: 12:30PM – 6:00PM<br />Dinner: 6:30PM – 10:30PM', maps: 'https://www.google.com/maps/search/?api=1&query=20.185792%2C-87.442660' },
           { name: 'Oceanfront Yoga', x: 15.0, y: 38.7, text: 'Yoga deck facing the ocean, at the west end of the beach.' },
           { name: 'Deck Madera', x: 21.3, y: 35.6, text: 'Beachfront wooden deck.' },
-          { name: 'Star Collector', x: 24.6, y: 46.6, text: 'Beachfront deck — a gathering point to enjoy the sea and the sunset.' },
+          { name: 'Star Collector', x: 24.6, y: 46.6, text: 'Beachfront deck — a gathering point to enjoy the sea and the sunset.', link: 'https://papayaplayaproject-copy.webflow.io/projects-by-ppp/star-collector', linkText: 'View Star Collector' },
           { name: 'Casa Palapa', x: 14.3, y: 49.8, text: 'Beachfront casa at the west end of the property.', maps: 'https://www.google.com/maps/search/?api=1&query=20.184701%2C-87.442988' },
           { name: 'Casa Viento', x: 18.5, y: 49.8, text: 'Beachfront casa.' },
           { name: 'Casa Árbol', x: 21.8, y: 50.5, text: 'Beachfront casa.' },
@@ -483,6 +483,7 @@
           if (p.hours) extra += '<p class="hours">' + p.hours + '</p>';
           if (p.wa) extra += '<a class="wa-link" href="' + WA + '?text=' + encodeURIComponent(p.wa) + '" target="_blank" rel="noopener">WhatsApp 984 234 6562</a>';
           if (p.maps) extra += '<a class="wa-link" href="' + p.maps + '" target="_blank" rel="noopener">Open in Maps</a>';
+          if (p.link) extra += '<a class="wa-link" href="' + p.link + '" target="_blank" rel="noopener">' + (p.linkText || 'More info') + '</a>';
           showCard(p.name, p.text, extra);
           if (move) goTo(p.x / 100, p.y / 100, Math.max(zoom, 2.2));
         }
