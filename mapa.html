@@ -89,26 +89,6 @@
         min-height:32px;
         cursor:pointer;
       }
-      .quick-row{
-        display:flex;
-        gap:6px;
-        margin:0 0 6px;
-      }
-      .quick-row button{
-        flex:1 1 0;
-        background:#fff;
-        color:var(--black);
-        border:1.5px solid var(--black);
-        border-radius:999px;
-        padding:5px 8px;
-        font-family:inherit;
-        font-size:12px;
-        font-weight:700;
-        letter-spacing:.04em;
-        min-height:30px;
-        white-space:nowrap;
-        cursor:pointer;
-      }
       .finder-row{
         display:flex;
         gap:8px;
@@ -358,11 +338,6 @@
         <p class="brand">PAPAYA PLAYA PROJECT<small>PROPERTY MAP · TULUM</small></p>
         <button type="button" id="places-btn">Places</button>
       </div>
-      <div class="quick-row">
-        <button type="button" id="quick-restaurant">🍽 Restaurant</button>
-        <button type="button" id="quick-frontdesk">Front Desk</button>
-        <button type="button" id="quick-temazcal">Temazcal</button>
-      </div>
       <div class="finder-row">
         <input id="room-input" list="room-list" placeholder="Find your room or a place — e.g. Restaurant, 214, Villa 1" autocomplete="off" />
         <datalist id="room-list"></datalist>
@@ -537,12 +512,6 @@
         function openDrawer() { drawer.classList.add('open'); scrim.classList.add('on'); }
         function closeDrawer() { drawer.classList.remove('open'); scrim.classList.remove('on'); }
         document.getElementById('places-btn').addEventListener('click', openDrawer);
-        function quickGo(name) {
-          PLACES.forEach(function (p) { if (p.name === name) openPlace(p, true); });
-        }
-        document.getElementById('quick-restaurant').addEventListener('click', function () { quickGo('Restaurant & Beach Club'); });
-        document.getElementById('quick-frontdesk').addEventListener('click', function () { quickGo('Front Desk'); });
-        document.getElementById('quick-temazcal').addEventListener('click', function () { quickGo('Temazcal'); });
         document.getElementById('drawer-close').addEventListener('click', closeDrawer);
         scrim.addEventListener('click', closeDrawer);
         var list = document.getElementById('places-list');
