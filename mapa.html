@@ -48,7 +48,7 @@
         flex:0 0 auto;
         background:var(--paper);
         border-bottom:1px solid var(--line);
-        padding:12px 16px 12px;
+        padding:8px 12px 8px;
         z-index:20;
       }
       .brand-row{
@@ -56,12 +56,12 @@
         align-items:center;
         justify-content:space-between;
         gap:12px;
-        margin:0 0 10px;
+        margin:0 0 6px;
       }
       .brand{
         font-weight:700;
         letter-spacing:.14em;
-        font-size:15px;
+        font-size:13px;
         margin:0;
         white-space:nowrap;
         overflow:hidden;
@@ -85,14 +85,14 @@
         font-weight:600;
         letter-spacing:.12em;
         text-transform:uppercase;
-        padding:9px 18px;
-        min-height:38px;
+        padding:6px 14px;
+        min-height:32px;
         cursor:pointer;
       }
       .quick-row{
         display:flex;
-        gap:8px;
-        margin:0 0 8px;
+        gap:6px;
+        margin:0 0 6px;
       }
       .quick-row button{
         flex:1 1 0;
@@ -100,12 +100,13 @@
         color:var(--black);
         border:1.5px solid var(--black);
         border-radius:999px;
-        padding:8px 10px;
+        padding:5px 8px;
         font-family:inherit;
-        font-size:13px;
+        font-size:12px;
         font-weight:700;
         letter-spacing:.04em;
-        min-height:38px;
+        min-height:30px;
+        white-space:nowrap;
         cursor:pointer;
       }
       .finder-row{
@@ -117,12 +118,12 @@
         min-width:0;
         font-family:inherit;
         font-size:16px;
-        padding:9px 16px;
+        padding:6px 14px;
         border:1px solid #b9b2a2;
         border-radius:999px;
         background:#fff;
         color:var(--ink);
-        min-height:42px;
+        min-height:36px;
       }
       .finder-row button{
         flex:0 0 auto;
@@ -135,8 +136,8 @@
         font-weight:600;
         letter-spacing:.12em;
         text-transform:uppercase;
-        padding:9px 20px;
-        min-height:42px;
+        padding:6px 16px;
+        min-height:36px;
         cursor:pointer;
       }
 
@@ -175,10 +176,9 @@
       .dot.spot{
         transform:translate(-50%,-50%);
         width:14px; height:14px; min-height:14px;
+        border:none;
         border-radius:50%;
         background:#007C78;
-        border:2px solid #fff;
-        box-shadow:0 1px 4px rgba(20,20,20,.35);
       }
       .dot.spot.active{ opacity:1; background-color:#007C78; }
       .room-ring{
