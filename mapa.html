@@ -25,7 +25,7 @@
         --ink-soft:#3d3d3d;
         --line:#8f8a7d;
         --black:#1b1b1b;
-        --accent:#b3402f;
+        --accent:#007C78;
       }
       *{ box-sizing:border-box; }
       html, body{ height:100%; }
@@ -86,6 +86,25 @@
         letter-spacing:.12em;
         text-transform:uppercase;
         padding:9px 18px;
+        min-height:38px;
+        cursor:pointer;
+      }
+      .quick-row{
+        display:flex;
+        gap:8px;
+        margin:0 0 8px;
+      }
+      .quick-row button{
+        flex:1 1 0;
+        background:#fff;
+        color:var(--black);
+        border:1.5px solid var(--black);
+        border-radius:999px;
+        padding:8px 10px;
+        font-family:inherit;
+        font-size:13px;
+        font-weight:700;
+        letter-spacing:.04em;
         min-height:38px;
         cursor:pointer;
       }
@@ -153,6 +172,15 @@
         z-index:3;
       }
       .dot.active{ opacity:1; background-color:transparent; }
+      .dot.spot{
+        transform:translate(-50%,-50%);
+        width:14px; height:14px; min-height:14px;
+        border-radius:50%;
+        background:#007C78;
+        border:2px solid #fff;
+        box-shadow:0 1px 4px rgba(20,20,20,.35);
+      }
+      .dot.spot.active{ opacity:1; background-color:#007C78; }
       .room-ring{
         position:absolute;
         transform:translate(-50%,-50%);
@@ -166,8 +194,8 @@
         animation:pulse 1.2s ease-in-out infinite;
       }
       @keyframes pulse{
-        0%,100%{ box-shadow:0 0 0 3px rgba(255,255,255,.8), 0 0 0 0 rgba(179,64,47,.45); }
-        50%{ box-shadow:0 0 0 3px rgba(255,255,255,.8), 0 0 0 13px rgba(179,64,47,0); }
+        0%,100%{ box-shadow:0 0 0 3px rgba(255,255,255,.8), 0 0 0 0 rgba(0,124,120,.45); }
+        50%{ box-shadow:0 0 0 3px rgba(255,255,255,.8), 0 0 0 13px rgba(0,124,120,0); }
       }
 
       /* ---------- Zoom controls ---------- */
@@ -330,8 +358,13 @@
         <p class="brand">PAPAYA PLAYA PROJECT<small>PROPERTY MAP · TULUM</small></p>
         <button type="button" id="places-btn">Places</button>
       </div>
+      <div class="quick-row">
+        <button type="button" id="quick-restaurant">🍽 Restaurant</button>
+        <button type="button" id="quick-frontdesk">Front Desk</button>
+        <button type="button" id="quick-temazcal">Temazcal</button>
+      </div>
       <div class="finder-row">
-        <input id="room-input" list="room-list" placeholder="Find your room or a place — e.g. 214, K, Villa 1, Temazcal" autocomplete="off" />
+        <input id="room-input" list="room-list" placeholder="Find your room or a place — e.g. Restaurant, 214, Villa 1" autocomplete="off" />
         <datalist id="room-list"></datalist>
         <button type="button" id="room-go">Find</button>
       </div>
@@ -370,11 +403,11 @@
       (function () {
         var WA = 'https://wa.me/529842346562';
                 var PLACES = [
-          { name: 'Beach Club & Restaurant', x: 5.4, y: 41.1, text: 'Our beach club and restaurant, at the west end of the beach.', hours: 'Breakfast: 7:30AM – 12:00PM<br />Lunch: 12:30PM – 6:00PM<br />Dinner: 6:30PM – 10:30PM', maps: 'https://www.google.com/maps/search/?api=1&query=20.185792%2C-87.442660' },
-          { name: 'Oceanfront Yoga', x: 15.0, y: 38.7, text: 'Yoga deck facing the ocean, at the west end of the beach.' },
+          { name: 'Restaurant & Beach Club', spot: true, aliases: ['restaurant','restaurante','food','comida','breakfast','desayuno','lunch','dinner','cena','beach club','club de playa'], x: 5.4, y: 41.1, text: 'Our beach club and restaurant, at the west end of the beach.', hours: 'Breakfast: 7:30AM – 12:00PM<br />Lunch: 12:30PM – 6:00PM<br />Dinner: 6:30PM – 10:30PM', maps: 'https://www.google.com/maps/search/?api=1&query=20.185792%2C-87.442660' },
+          { name: 'Oceanfront Yoga', spot: true, x: 15.0, y: 38.7, text: 'Yoga deck facing the ocean, at the west end of the beach.' },
           { name: 'Deck Madera', x: 21.3, y: 35.6, text: 'Beachfront wooden deck.' },
           { name: 'Star Collector', x: 24.6, y: 46.6, text: 'Beachfront deck — a gathering point to enjoy the sea and the sunset.', link: 'https://papayaplayaproject-copy.webflow.io/projects-by-ppp/star-collector', linkText: 'View Star Collector' },
-          { name: 'Casa Palapa', x: 14.3, y: 49.8, text: 'Beachfront casa at the west end of the property.', maps: 'https://www.google.com/maps/search/?api=1&query=20.184701%2C-87.442988' },
+          { name: 'Casa Palapa', spot: true, x: 14.3, y: 49.8, text: 'Beachfront casa at the west end of the property.', maps: 'https://www.google.com/maps/search/?api=1&query=20.184701%2C-87.442988' },
           { name: 'Casa Viento', x: 18.5, y: 49.8, text: 'Beachfront casa.' },
           { name: 'Casa Árbol', x: 21.8, y: 50.5, text: 'Beachfront casa.' },
           { name: 'Casa Madera', x: 29.4, y: 47.5, text: 'Beachfront casa.' },
@@ -383,14 +416,14 @@
           { name: 'Guest Pool', x: 47.4, y: 44.2, text: 'Swimming pool for hotel guests, by the beach.' },
           { name: 'Wine Bar', x: 57.0, y: 47.6, text: 'Wines and drinks on the beach, by the Beach Club.' },
           { name: 'Jungle Deck', x: 64.3, y: 59.2, text: 'A deck in the jungle for activities and gatherings.' },
-          { name: 'Front Desk', x: 43.9, y: 77.1, text: 'Reception. Our hospitality team is here to assist you with anything you need during your stay.', wa: 'Hello! I need assistance, please.', maps: 'https://www.google.com/maps/search/?api=1&query=20.182296%2C-87.444401' },
+          { name: 'Front Desk', spot: true, aliases: ['reception','recepcion','recepción','lobby','front desk'], x: 43.9, y: 77.1, text: 'Reception. Our hospitality team is here to assist you with anything you need during your stay.', wa: 'Hello! I need assistance, please.', maps: 'https://www.google.com/maps/search/?api=1&query=20.182296%2C-87.444401' },
           { name: 'Hotel Guest Entrance & Parking', x: 40.4, y: 87.2, text: 'Entrance and parking for hotel guests, on the road side.' },
           { name: 'Beach Club Entrance', x: 8.5, y: 87.2, text: 'Entrance to the Beach Club, on the road side.' },
           { name: 'Entrance', x: 51.1, y: 87.3, text: 'Main entrance to the property, on the road side.' },
-          { name: 'Cocodrilo Beach & Pool', x: 75.6, y: 47.4, text: 'Beach and pool area on the east side of the property.' , maps: 'https://www.google.com/maps/search/?api=1&query=20.180154%2C-87.444538' },
+          { name: 'Cocodrilo Beach & Pool', spot: true, x: 75.6, y: 47.4, text: 'Beach and pool area on the east side of the property.' , maps: 'https://www.google.com/maps/search/?api=1&query=20.180154%2C-87.444538' },
           { name: 'Beach Bar', x: 85.9, y: 51.9, text: 'Drinks right on the beach, at the east end.' },
           { name: 'Theatre', x: 84.2, y: 81.3, text: 'Open-air theatre for performances and gatherings.' },
-          { name: 'Temazcal', x: 96.3, y: 75.5, text: 'Ancestral Mayan steam ceremony of renewal and reconnection. Available upon request, at an additional charge.', wa: "Hello! I'd like to book the temazcal, please." }
+          { name: 'Temazcal', spot: true, aliases: ['temazcal','spa','wellness','massage','masaje'], x: 96.3, y: 75.5, text: 'Ancestral Mayan steam ceremony of renewal and reconnection. Available upon request, at an additional charge.', wa: "Hello! I'd like to book the temazcal, please." }
         ];
                 function zone(num) {
           if (String(num).indexOf('VILLA') === 0) return 'East end of the property, near the Theatre and the Temazcal.';
@@ -490,7 +523,7 @@
         PLACES.forEach(function (p) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.className = 'dot';
+          b.className = p.spot ? 'dot spot' : 'dot';
           b.style.left = p.x + '%';
           b.style.top = p.y + '%';
           b.setAttribute('aria-label', p.name);
@@ -504,6 +537,12 @@
         function openDrawer() { drawer.classList.add('open'); scrim.classList.add('on'); }
         function closeDrawer() { drawer.classList.remove('open'); scrim.classList.remove('on'); }
         document.getElementById('places-btn').addEventListener('click', openDrawer);
+        function quickGo(name) {
+          PLACES.forEach(function (p) { if (p.name === name) openPlace(p, true); });
+        }
+        document.getElementById('quick-restaurant').addEventListener('click', function () { quickGo('Restaurant & Beach Club'); });
+        document.getElementById('quick-frontdesk').addEventListener('click', function () { quickGo('Front Desk'); });
+        document.getElementById('quick-temazcal').addEventListener('click', function () { quickGo('Temazcal'); });
         document.getElementById('drawer-close').addEventListener('click', closeDrawer);
         scrim.addEventListener('click', closeDrawer);
         var list = document.getElementById('places-list');
@@ -524,6 +563,11 @@
         });
         PLACES.forEach(function (p) {
           var o = document.createElement('option'); o.value = p.name; datalist.appendChild(o);
+          (p.aliases || []).forEach(function (a) {
+            var oa = document.createElement('option');
+            oa.value = a.charAt(0).toUpperCase() + a.slice(1);
+            datalist.appendChild(oa);
+          });
         });
         var input = document.getElementById('room-input');
         function find() {
@@ -535,14 +579,21 @@
             ring.style.left = r[0] + '%';
             ring.style.top = r[1] + '%';
             ring.style.display = 'block';
-            showCard(q.indexOf('VILLA') === 0 ? q.charAt(0) + q.slice(1).toLowerCase() : 'Room ' + q, zone(q) + ' The red circle marks its location on the map.');
+            showCard(q.indexOf('VILLA') === 0 ? q.charAt(0) + q.slice(1).toLowerCase() : 'Room ' + q, zone(q) + ' The teal circle marks its location on the map.');
             goTo(r[0] / 100, r[1] / 100, 3);
             return;
           }
+          var norm = function (t) {
+            return t.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          };
+          var nq = norm(q);
           var match = null;
           PLACES.forEach(function (p) {
-            var name = p.name.toUpperCase();
-            if (!match && (name.indexOf(q) === 0 || name.indexOf(q) !== -1)) match = p;
+            if (match) return;
+            var names = [p.name].concat(p.aliases || []);
+            names.forEach(function (n) {
+              if (!match && norm(n).indexOf(nq) !== -1) match = p;
+            });
           });
           if (match) { openPlace(match, true); return; }
           ring.style.display = 'none';
