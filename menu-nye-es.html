@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Men&uacute; de A&ntilde;o Nuevo &mdash; Papaya Playa Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --sand:#f6f1e7;
+        --paper:#fbf8f1;
+        --ink:#191919;
+        --ink-soft:#5a564c;
+        --line:#8f8a7d;
+        --black:#1b1b1b;
+      }
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        background:var(--sand);
+        color:var(--ink);
+        font-family:"Poppins", "Avenir Next", "Segoe UI", sans-serif;
+        font-weight:400;
+        font-size:16.5px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      .page{
+        max-width:680px;
+        margin:0 auto;
+        background:var(--paper);
+        box-shadow:0 0 60px rgba(28,26,22,.08);
+        padding:0 26px 64px;
+      }
+      @media (min-width:720px){
+        body{ padding:40px 0 64px; }
+        .page{ padding:0 56px 72px; }
+      }
+
+      header{
+        text-align:center;
+        padding:48px 0 36px;
+      }
+      .brand{
+        font-size:clamp(30px, 8vw, 44px);
+        font-weight:700;
+        letter-spacing:.1em;
+        margin:0 0 8px;
+      }
+      .byline{
+        font-size:13.5px;
+        font-weight:600;
+        letter-spacing:.22em;
+        margin:0 0 30px;
+      }
+      .menu-title{
+        font-size:clamp(19px, 5vw, 24px);
+        font-weight:600;
+        letter-spacing:.12em;
+        margin:0 0 10px;
+      }
+      .menu-hours{
+        font-size:15.5px;
+        font-weight:500;
+        letter-spacing:.06em;
+        color:var(--ink-soft);
+        margin:0;
+      }
+
+      section{
+        border-top:1px solid var(--line);
+        padding:36px 0 10px;
+        text-align:center;
+      }
+      .bar{
+        display:inline-block;
+        background:var(--black);
+        color:#fff;
+        font-size:15px;
+        font-weight:600;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        padding:11px 26px;
+        margin:0 0 26px;
+        line-height:1.3;
+        max-width:100%;
+      }
+      .item{
+        text-align:left;
+        margin:0 0 24px;
+      }
+      .item-head{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+        gap:16px;
+      }
+      .item-name{
+        font-weight:600;
+        font-size:15.5px;
+        letter-spacing:.03em;
+        text-transform:uppercase;
+        margin:0;
+      }
+      .item-price{
+        font-weight:600;
+        font-size:15.5px;
+        white-space:nowrap;
+      }
+      .item-desc{
+        font-size:14.5px;
+        line-height:1.55;
+        margin:3px 0 0;
+      }
+      .item-desc.note-line{
+        font-weight:600;
+      }
+      footer{
+        border-top:1px solid var(--line);
+        margin-top:36px;
+        padding-top:32px;
+        text-align:center;
+      }
+      .vat{
+        font-size:13px;
+        letter-spacing:.04em;
+        line-height:1.9;
+        margin:0 0 26px;
+      }
+      .book{
+        font-size:14.5px;
+        line-height:1.7;
+        margin:0 0 8px;
+      }
+      .book a{ color:var(--ink); }
+      .policy{
+        font-size:13px;
+        color:var(--ink-soft);
+        line-height:1.7;
+        margin:0 0 26px;
+      }
+      .back-link{
+        display:inline-block;
+        color:var(--ink);
+        font-size:13px;
+        font-weight:600;
+        letter-spacing:.18em;
+        text-transform:uppercase;
+        text-decoration:none;
+        border:1px solid #b9b2a2;
+        border-radius:999px;
+        padding:9px 22px;
+      }
+      .back-link:active{ background:#ece5d5; }
+      .wa-btn{
+        display:block;
+        background:#25d366;
+        color:#fff;
+        font-size:16.5px;
+        font-weight:700;
+        letter-spacing:.04em;
+        text-decoration:none;
+        text-align:center;
+        padding:15px 26px;
+        border-radius:999px;
+        margin:24px auto 8px;
+        max-width:420px;
+      }
+      .wa-btn:active{ background:#1eb856; }
+
+      /* ---------- Nieve ligera ---------- */
+      #snow{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+      .wa-row{ display:block; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <header>
+        <p class="brand">PAPAYA PLAYA PROJECT</p>
+        <p class="menu-title">CENA DE FIN DE A&Ntilde;O</p>
+        <p class="menu-hours">MEN&Uacute; &middot; 31 DE DICIEMBRE</p>
+      </header>
+
+      <main>
+        <section>
+          <h2 class="bar">Men&uacute;</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Entrada</p></div>
+            <p class="item-desc">At&uacute;n de Ensenada, aguacate mantequilla, emulsi&oacute;n de naranja agria y aceite de cilantro criollo, con tostada de ma&iacute;z azul.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Sopa</p></div>
+            <p class="item-desc">Sopa fr&iacute;a de jitomate rostizado, esencia de sand&iacute;a y albahaca fresca.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ensalada</p></div>
+            <p class="item-desc">Ar&uacute;gula y espinaca baby, mango, coraz&oacute;n de palmito, aguacate y pepita de calabaza tostada, con vinagreta suave de hierbabuena y un toque de lim&oacute;n.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Plato Fuerte</p></div>
+            <p class="item-desc">Rib eye con salsa espa&ntilde;ola de morillas, acompa&ntilde;ado de una tartaleta de elote rostizado y poro.</p>
+            <p class="item-desc note-line">Opci&oacute;n: filete de pescado en lugar de rib eye.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Postre</p></div>
+            <p class="item-desc">Tamalitos de cacao y vainilla con dulce de leche de coco al mezcal.</p>
+          </div>
+          <p class="bar-sub" style="margin-top:6px">Incluye media botella de vino tinto, rosado o blanco y soft drinks.</p>
+          <p class="bar-sub" style="letter-spacing:.08em">Al&eacute;rgenos: gluten &middot; coco &middot; leche &middot; pescado &middot; soya &middot; sulfitos &middot; nueces</p>
+        </section>
+
+        <section>
+          <h2 class="bar">Men&uacute; Vegano</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Entrada</p></div>
+            <p class="item-desc">Betabel curado, aguacate mantequilla, emulsi&oacute;n de naranja agria y aceite de cilantro criollo, con tostada de ma&iacute;z azul.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Sopa</p></div>
+            <p class="item-desc">Sopa fr&iacute;a de jitomate rostizado, esencia de sand&iacute;a y albahaca fresca.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ensalada</p></div>
+            <p class="item-desc">Coraz&oacute;n de palmito sellado, ar&uacute;gula y espinaca baby, mango, aguacate, pepita de calabaza y nuez de la India, con vinagreta suave de hierbabuena y un toque de lim&oacute;n.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Plato Fuerte</p></div>
+            <p class="item-desc">Seta rey en salsa espa&ntilde;ola vegetal de morillas y coliflor con achiote yucateco, ajo tatemado y aceite de oliva, acompa&ntilde;ado de una tartaleta de elote rostizado y poro.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Postre</p></div>
+            <p class="item-desc">Tamalitos de cacao y vainilla con dulce de leche de coco al mezcal.</p>
+          </div>
+          <p class="bar-sub" style="margin-top:6px">Incluye media botella de vino tinto, rosado o blanco y soft drinks.</p>
+        </section>
+
+        <section>
+          <h2 class="bar">Men&uacute; Infantil</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Entrada</p></div>
+            <p class="item-desc">Brochetas de fruta de temporada con miel.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Plato Fuerte</p></div>
+            <p class="item-desc">Filete de res o pechuga de pollo a la plancha, con papas rostizadas, zanahorias baby glaseadas con miel y calabacitas patisson.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Postre</p></div>
+            <p class="item-desc">Tamalito de cacao y vainilla con dulce de leche de coco.</p>
+          </div>
+          <p class="bar-sub" style="margin-top:6px">Incluye soft drinks.</p>
+        </section>
+      </main>
+
+      <footer>
+        <p class="book">PAPAYA PLAYA PROJECT &middot; CENA DE FIN DE A&Ntilde;O &middot; 31 DE DICIEMBRE</p>
+      </footer>
+
+    </div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+    <script>
+      (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var c = document.getElementById('snow');
+        if (!c) return;
+        var ctx = c.getContext('2d');
+        var W, H, flakes = [];
+        var DPR = Math.min(window.devicePixelRatio || 1, 2);
+        function resize() {
+          W = window.innerWidth; H = window.innerHeight;
+          c.width = W * DPR; c.height = H * DPR;
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          var n = Math.min(70, Math.floor(W / 16));
+          flakes = [];
+          for (var i = 0; i < n; i++) flakes.push({ x: Math.random()*W, y: Math.random()*H, r: 0.8 + Math.random()*1.6, s: 0.15 + Math.random()*0.35, a: 0.15 + Math.random()*0.22, p: Math.random()*Math.PI*2, ps: 0.002 + Math.random()*0.006 });
+        }
+        function tick() {
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#7d8c9c';
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.s; f.p += f.ps; f.x += Math.sin(f.p) * 0.3;
+            if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+            if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
+            ctx.globalAlpha = f.a;
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(tick);
+        }
+        window.addEventListener('resize', resize);
+        resize(); tick();
+      })();
+    </script>
+  </body>
+</html>
