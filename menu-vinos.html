@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Wine Menu — Papaya 102</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --sand:#f6f1e7;
+        --paper:#fbf8f1;
+        --ink:#191919;
+        --ink-soft:#5a564c;
+        --line:#8f8a7d;
+        --black:#1b1b1b;
+      }
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        background:var(--sand);
+        color:var(--ink);
+        font-family:"Poppins", "Avenir Next", "Segoe UI", sans-serif;
+        font-weight:400;
+        font-size:16.5px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      .page{
+        max-width:680px;
+        margin:0 auto;
+        background:var(--paper);
+        box-shadow:0 0 60px rgba(28,26,22,.08);
+        padding:0 26px 64px;
+      }
+      @media (min-width:720px){
+        body{ padding:40px 0 64px; }
+        .page{ padding:0 56px 72px; }
+      }
+
+      header{
+        text-align:center;
+        padding:48px 0 36px;
+      }
+      .brand{
+        font-size:clamp(30px, 8vw, 44px);
+        font-weight:700;
+        letter-spacing:.1em;
+        margin:0 0 8px;
+      }
+      .byline{
+        font-size:13.5px;
+        font-weight:600;
+        letter-spacing:.22em;
+        margin:0 0 30px;
+      }
+      .menu-title{
+        font-size:clamp(19px, 5vw, 24px);
+        font-weight:600;
+        letter-spacing:.12em;
+        margin:0 0 10px;
+      }
+      .menu-hours{
+        font-size:15.5px;
+        font-weight:500;
+        letter-spacing:.06em;
+        color:var(--ink-soft);
+        margin:0;
+      }
+
+      section{
+        border-top:1px solid var(--line);
+        padding:36px 0 10px;
+        text-align:center;
+      }
+      .bar{
+        display:inline-block;
+        background:var(--black);
+        color:#fff;
+        font-size:15px;
+        font-weight:600;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        padding:11px 26px;
+        margin:0 0 8px;
+        line-height:1.3;
+        max-width:100%;
+      }
+      .bar-sub{
+        font-size:14px;
+        font-weight:600;
+        letter-spacing:.14em;
+        text-transform:uppercase;
+        color:var(--ink-soft);
+        margin:0 0 26px;
+      }
+      .item{
+        text-align:left;
+        margin:0 0 24px;
+      }
+      .item-head{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+        gap:16px;
+      }
+      .item-name{
+        font-weight:600;
+        font-size:15.5px;
+        letter-spacing:.03em;
+        text-transform:uppercase;
+        margin:0;
+      }
+      .item-price{
+        font-weight:600;
+        font-size:15.5px;
+        white-space:nowrap;
+      }
+      .item-desc{
+        font-size:14.5px;
+        line-height:1.55;
+        margin:3px 0 0;
+      }
+      .item-desc.en{ color:var(--ink-soft); }
+      .item-desc.flavors{ font-style:italic; }
+      .group-title{
+        font-weight:600;
+        font-size:15px;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        text-align:left;
+        margin:28px 0 16px;
+      }
+      .note{
+        font-size:14.5px;
+        line-height:1.6;
+        text-align:left;
+        margin:0 0 6px;
+      }
+      .note.en{ color:var(--ink-soft); margin-bottom:10px; }
+      footer{
+        border-top:1px solid var(--line);
+        margin-top:36px;
+        padding-top:32px;
+        text-align:center;
+      }
+      .vat{
+        font-size:13px;
+        letter-spacing:.04em;
+        line-height:1.9;
+        margin:0 0 26px;
+      }
+      .back-link{
+        display:inline-block;
+        color:var(--ink);
+        font-size:13px;
+        font-weight:600;
+        letter-spacing:.18em;
+        text-transform:uppercase;
+        text-decoration:none;
+        border:1px solid #b9b2a2;
+        border-radius:999px;
+        padding:9px 22px;
+      }
+      .back-link:active{ background:#ece5d5; }
+    
+      /* ---------- Nieve ligera ---------- */
+      #snow{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+      .wa-row{ display:block; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <header>
+        <p class="brand">PAPAYA 102</p>
+        <p class="byline">BY PAPAYA PLAYA PROJECT</p>
+        <p class="menu-title">VINOS &middot; WINES</p>
+        <p class="menu-hours">Bar Service 10:00AM &ndash; 11:00PM</p>
+      </header>
+
+      <main>
+        <section>
+          <h2 class="bar">Champagne</h2>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Taittinger, Reims France.</p><span class="item-price">$5,500</span></div>
+            <p class="item-desc">Pinot Noir, Pinot Meunier y Chardonnay</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Veuve Clicquot Brut, Reims France.</p><span class="item-price">$7,000</span></div>
+            <p class="item-desc">Pinot Noir, Pinot Meunier y Chardonnay</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Veuve Clicquot Rose, Reims France.</p><span class="item-price">$8,000</span></div>
+            <p class="item-desc">Pinot Noir, Pinot Meunier y Epernay</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Dom Perignon Brut, France.</p><span class="item-price">$12,000</span></div>
+            <p class="item-desc">Pinot Noir y Chardonnay</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Cava</h2>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Puerta de Lobo, Quer&eacute;taro, M&eacute;xico.</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Xare-lo y Macabeo</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Jaume Serra, Vilanova I La Geltr&uacute; Spain</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Xare-lo. Macabeo y Parellada</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Ros&eacute;</h2>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">La Poussin, Languedoc France.</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Grenache, Cinsault y Syrah</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Whispering Angel, Provenza France.</p><span class="item-price">$1,600</span></div>
+            <p class="item-desc">Grenache, Consultas y Rolle</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">White</h2>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Domaines Schlumberger 2017, Alsace France.</p><span class="item-price">$2,000</span></div>
+            <p class="item-desc">Riesling</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Henri Bourgeois 2023, Sancerre France.</p><span class="item-price">$2,100</span></div>
+            <p class="item-desc">Sauvignon blanc</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ziobaffa 2025, Sicilia Italy.</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Pinot Grigio</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Josh 2024, California U.S.A.</p><span class="item-price">$1,200</span></div>
+            <p class="item-desc">Sauvignon Blanc</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Josh 2024, California U.S.A.</p><span class="item-price">$1,200</span></div>
+            <p class="item-desc">Chardonnay</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Wairau River 2025, Willamet Valley U. S. A.</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Sauvignon blanc</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Monte Real 2023, Rioja Spain</p><span class="item-price">$1,200</span></div>
+            <p class="item-desc">Viura &amp; Malvasia</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Canto de Sirena 2022, Guanajuato M&eacute;xico / Organic</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Viogner</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Canto de Sirena 2024, Guanajuato M&eacute;xico / Organic</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Chardonnay</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Red</h2>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Seguin &ndash; Manuel 2019, Bourgogne France.</p><span class="item-price">$2,600</span></div>
+            <p class="item-desc">Pinot Noir</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Gran Ricardo 2022, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$5,400</span></div>
+            <p class="item-desc">Cabernet Sauvignon, Merlot y Petit Verdot</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Volc&aacute;n Cellar 2016, Valle de Guadalupe, M&eacute;xico.</p><span class="item-price">$4,200</span></div>
+            <p class="item-desc">Cabernet Sauvignon</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Santos Brujos 2019, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$3,100</span></div>
+            <p class="item-desc">Tempranillo</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Run Run 2019, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$2,200</span></div>
+            <p class="item-desc">Petit Verdot</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Perseus 2018, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$2,200</span></div>
+            <p class="item-desc">Nebiolo &amp; Sangiovese</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Alto Tinto Elite 1 2016, Ensenada M&eacute;xico.</p><span class="item-price">$4,000</span></div>
+            <p class="item-desc">Tannat</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">3 V Casa Madero 2023, Parras Coahuila M&eacute;xico.</p><span class="item-price">$1,800</span></div>
+            <p class="item-desc">Cabernet Sauvignon, Merlot y Tempranillo</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Canto de Sirena 2021, Guanajuato M&eacute;xico</p><span class="item-price">$1,600</span></div>
+            <p class="item-desc">Cabernet Sauvignon</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Casa Anza 2022, San Miguel de Allende M&eacute;xico.</p><span class="item-price">$1,800</span></div>
+            <p class="item-desc">Cabernet Sauvignon</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Baloyan 2018, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$2,800</span></div>
+            <p class="item-desc">Malbec</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Baloyan 2015, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$2,800</span></div>
+            <p class="item-desc">Cabernet Sauvignon</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Baloyan Gran Vin 2019, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$3,400</span></div>
+            <p class="item-desc">Cabernet Sauvignon</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Icaro 2020, Valle De Guadalupe M&eacute;xico.</p><span class="item-price">$3,100</span></div>
+            <p class="item-desc">Nebiolo, Cabernet Sauvignon, Merlot, Petit Verdot y Petite Sirah</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Peromato 2023, Castilla y Le&oacute;n, Spain.</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Tempranillo</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Adelsheim 2021, Oregon U. S. A.</p><span class="item-price">$3,600</span></div>
+            <p class="item-desc">Pinot noir</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Banshee 2021, Sonoma Country U. S. A.</p><span class="item-price">$2,300</span></div>
+            <p class="item-desc">Pinot Noir</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Indigo 2023, California U.S.A.</p><span class="item-price">$1,600</span></div>
+            <p class="item-desc">Pinot Noir</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Santagostino Baglio Soria, Firriato 2012, I.G.T Sicilia Italia.</p><span class="item-price">$2,400</span></div>
+            <p class="item-desc">Nero d Avola &amp; Syrah</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Qu4ter Vitis, Firriato 2015, I.G.T Sicilia Italia.</p><span class="item-price">$2,500</span></div>
+            <p class="item-desc">Nero d Avola, Perricone, Frappato y Nerello</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Harmonium, Firriato 2013, I.G.T Sicilia Italia.</p><span class="item-price">$3,500</span></div>
+            <p class="item-desc">Nero d Avola</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">G.D. Vajra, Barbera de Alba 2019, Piedmon Italia.</p><span class="item-price">$2,700</span></div>
+            <p class="item-desc">Barbera</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">La Prevostura Garsun 2019, Lessona Italia.</p><span class="item-price">$2,200</span></div>
+            <p class="item-desc">Nebbiolo, Vespolina y Croatina</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Foradori 2019, Trentino Italia.</p><span class="item-price">$2,300</span></div>
+            <p class="item-desc">Teroldego</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Palmento Costanz, Mofete 2018, Etna Sicilia Italia.</p><span class="item-price">$2,300</span></div>
+            <p class="item-desc">Nerello Mascalese, Nerello Capuccio</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ca&rsquo;Marcanda Promis 2017, Toscana, Italy.</p><span class="item-price">$4,800</span></div>
+            <p class="item-desc">Merlot, Syrah y Sangiovese</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Piattelli 2024, Lujan De Cuyo, Argentina.</p><span class="item-price">$1,400</span></div>
+            <p class="item-desc">Malbec</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Tikal Natural 2021, Uco Valle, Argentina / Organic.</p><span class="item-price">$2,400</span></div>
+            <p class="item-desc">Malbec &amp; Syrah Organico</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Glass | 150ml</h2>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Sparkling / Espumoso</p><span class="item-price">$300</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ros&eacute; / Rosado</p><span class="item-price">$300</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">White / Blanco</p><span class="item-price">$300</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Red / Tinto</p><span class="item-price">$300</span></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p class="vat">*PRECIOS EN PESOS MEXICANOS, INCLUYEN IVA<br />*PRICES IN MEXICAN PESOS, INCLUDE VAT</p>
+        <a class="back-link" href="index.html">&larr; Back to Schedule</a>
+      </footer>
+
+    </div>
+      <canvas id="snow" aria-hidden="true"></canvas>
+    <script>
+      (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var c = document.getElementById('snow');
+        if (!c) return;
+        var ctx = c.getContext('2d');
+        var W, H, flakes = [];
+        var DPR = Math.min(window.devicePixelRatio || 1, 2);
+        function resize() {
+          W = window.innerWidth; H = window.innerHeight;
+          c.width = W * DPR; c.height = H * DPR;
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          var n = Math.min(70, Math.floor(W / 16));
+          flakes = [];
+          for (var i = 0; i < n; i++) flakes.push({ x: Math.random()*W, y: Math.random()*H, r: 0.8 + Math.random()*1.6, s: 0.15 + Math.random()*0.35, a: 0.15 + Math.random()*0.22, p: Math.random()*Math.PI*2, ps: 0.002 + Math.random()*0.006 });
+        }
+        function tick() {
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#7d8c9c';
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.s; f.p += f.ps; f.x += Math.sin(f.p) * 0.3;
+            if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+            if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
+            ctx.globalAlpha = f.a;
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(tick);
+        }
+        window.addEventListener('resize', resize);
+        resize(); tick();
+      })();
+    </script>
+  </body>
+</html>
