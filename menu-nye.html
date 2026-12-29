@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>New Year&rsquo;s Eve Menu &mdash; Papaya Playa Project</title>
+    <title>New Year&rsquo;s Eve Menu / Men&uacute; de A&ntilde;o Nuevo &mdash; Papaya Playa Project</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
@@ -175,12 +175,28 @@
       /* ---------- Nieve ligera ---------- */
       #snow{ position:fixed; inset:0; pointer-events:none; z-index:60; }
       .wa-row{ display:block; }
+
+      /* ---------- Language toggle ---------- */
+      .lang-bar{ display:flex; justify-content:center; gap:10px; padding:26px 0 0; }
+      .lang-btn{
+        font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:.14em;
+        padding:9px 22px; border-radius:999px; cursor:pointer;
+        border:1.5px solid var(--ink); background:transparent; color:var(--ink);
+      }
+      .lang-btn.active{ background:var(--ink); color:var(--paper); }
     </style>
   </head>
   <body>
     <div class="page">
 
-      <header>
+      
+      <div class="lang-bar" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">ENGLISH</button>
+        <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ESPA&Ntilde;OL</button>
+      </div>
+
+      <div id="lang-en">
+<header>
         <p class="brand">PAPAYA PLAYA PROJECT</p>
         <p class="menu-title">NEW YEAR&rsquo;S EVE</p>
         <p class="menu-hours">DINNER MENU &middot; DECEMBER 31</p>
@@ -270,8 +286,118 @@
       <footer>
         <p class="book">PAPAYA PLAYA PROJECT &middot; NEW YEAR&rsquo;S EVE &middot; DECEMBER 31</p>
       </footer>
+      </div>
+      <div id="lang-es" hidden>
+<header>
+        <p class="brand">PAPAYA PLAYA PROJECT</p>
+        <p class="menu-title">CENA DE FIN DE A&Ntilde;O</p>
+        <p class="menu-hours">MEN&Uacute; &middot; 31 DE DICIEMBRE</p>
+      </header>
+
+      <main>
+        <section>
+          <h2 class="bar">Men&uacute;</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Entrada</p></div>
+            <p class="item-desc">At&uacute;n de Ensenada, aguacate mantequilla, emulsi&oacute;n de naranja agria y aceite de cilantro criollo, con tostada de ma&iacute;z azul.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Sopa</p></div>
+            <p class="item-desc">Sopa fr&iacute;a de jitomate rostizado, esencia de sand&iacute;a y albahaca fresca.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ensalada</p></div>
+            <p class="item-desc">Ar&uacute;gula y espinaca baby, mango, coraz&oacute;n de palmito, aguacate y pepita de calabaza tostada, con vinagreta suave de hierbabuena y un toque de lim&oacute;n.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Plato Fuerte</p></div>
+            <p class="item-desc">Rib eye con salsa espa&ntilde;ola de morillas, acompa&ntilde;ado de una tartaleta de elote rostizado y poro.</p>
+            <p class="item-desc note-line">Opci&oacute;n: filete de pescado en lugar de rib eye.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Postre</p></div>
+            <p class="item-desc">Tamalitos de cacao y vainilla con dulce de leche de coco al mezcal.</p>
+          </div>
+          <p class="bar-sub" style="margin-top:6px">Incluye media botella de vino tinto, rosado o blanco y soft drinks.</p>
+          <p class="bar-sub" style="letter-spacing:.08em">Al&eacute;rgenos: gluten &middot; coco &middot; leche &middot; pescado &middot; soya &middot; sulfitos &middot; nueces</p>
+        </section>
+
+        <section>
+          <h2 class="bar">Men&uacute; Vegano</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Entrada</p></div>
+            <p class="item-desc">Betabel curado, aguacate mantequilla, emulsi&oacute;n de naranja agria y aceite de cilantro criollo, con tostada de ma&iacute;z azul.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Sopa</p></div>
+            <p class="item-desc">Sopa fr&iacute;a de jitomate rostizado, esencia de sand&iacute;a y albahaca fresca.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Ensalada</p></div>
+            <p class="item-desc">Coraz&oacute;n de palmito sellado, ar&uacute;gula y espinaca baby, mango, aguacate, pepita de calabaza y nuez de la India, con vinagreta suave de hierbabuena y un toque de lim&oacute;n.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Plato Fuerte</p></div>
+            <p class="item-desc">Seta rey en salsa espa&ntilde;ola vegetal de morillas y coliflor con achiote yucateco, ajo tatemado y aceite de oliva, acompa&ntilde;ado de una tartaleta de elote rostizado y poro.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Postre</p></div>
+            <p class="item-desc">Tamalitos de cacao y vainilla con dulce de leche de coco al mezcal.</p>
+          </div>
+          <p class="bar-sub" style="margin-top:6px">Incluye media botella de vino tinto, rosado o blanco y soft drinks.</p>
+        </section>
+
+        <section>
+          <h2 class="bar">Men&uacute; Infantil</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Entrada</p></div>
+            <p class="item-desc">Brochetas de fruta de temporada con miel.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Plato Fuerte</p></div>
+            <p class="item-desc">Filete de res o pechuga de pollo a la plancha, con papas rostizadas, zanahorias baby glaseadas con miel y calabacitas patisson.</p>
+          </div>
+
+          <div class="item">
+            <div class="item-head"><p class="item-name">Postre</p></div>
+            <p class="item-desc">Tamalito de cacao y vainilla con dulce de leche de coco.</p>
+          </div>
+          <p class="bar-sub" style="margin-top:6px">Incluye soft drinks.</p>
+        </section>
+      </main>
+
+      <footer>
+        <p class="book">PAPAYA PLAYA PROJECT &middot; CENA DE FIN DE A&Ntilde;O &middot; 31 DE DICIEMBRE</p>
+      </footer>
+      </div>
+
 
     </div>
+
+    <script>
+      function setLang(l) {
+        document.getElementById('lang-en').hidden = (l !== 'en');
+        document.getElementById('lang-es').hidden = (l !== 'es');
+        document.getElementById('btn-en').classList.toggle('active', l === 'en');
+        document.getElementById('btn-es').classList.toggle('active', l === 'es');
+        document.documentElement.lang = l;
+        try { localStorage.setItem('nye-lang', l); } catch (e) {}
+      }
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('nye-lang'); } catch (e) {}
+        if (saved === 'es') setLang('es');
+      })();
+    </script>
       <canvas id="snow" aria-hidden="true"></canvas>
     <script>
       (function () {
