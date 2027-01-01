@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Wellness Journey — Papaya Playa Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --sand:#f6f1e7;
+        --paper:#fbf8f1;
+        --ink:#191919;
+        --ink-soft:#5a564c;
+        --line:#8f8a7d;
+        --black:#1b1b1b;
+      }
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        background:var(--sand);
+        color:var(--ink);
+        font-family:"Poppins", "Avenir Next", "Segoe UI", sans-serif;
+        font-weight:400;
+        font-size:16.5px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      .page{
+        max-width:680px;
+        margin:0 auto;
+        background:var(--paper);
+        box-shadow:0 0 60px rgba(28,26,22,.08);
+        padding:0 26px 64px;
+      }
+      @media (min-width:720px){
+        body{ padding:40px 0 64px; }
+        .page{ padding:0 56px 72px; }
+      }
+
+      header{
+        text-align:center;
+        padding:48px 0 36px;
+      }
+      .brand{
+        font-size:clamp(30px, 8vw, 44px);
+        font-weight:700;
+        letter-spacing:.1em;
+        margin:0 0 8px;
+      }
+      .menu-title{
+        font-size:clamp(19px, 5vw, 24px);
+        font-weight:600;
+        letter-spacing:.12em;
+        margin:0 0 10px;
+      }
+      .menu-hours{
+        font-size:15.5px;
+        font-weight:500;
+        letter-spacing:.06em;
+        color:var(--ink-soft);
+        margin:0;
+      }
+
+      section{
+        border-top:1px solid var(--line);
+        padding:36px 0 10px;
+        text-align:center;
+      }
+      .bar{
+        display:inline-block;
+        background:var(--black);
+        color:#fff;
+        font-size:15px;
+        font-weight:600;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+        padding:11px 26px;
+        margin:0 0 26px;
+        line-height:1.3;
+        max-width:100%;
+      }
+      .item{
+        text-align:left;
+        margin:0 0 24px;
+      }
+      .item-head{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+        gap:16px;
+      }
+      .item-name{
+        font-weight:600;
+        font-size:15.5px;
+        letter-spacing:.03em;
+        text-transform:uppercase;
+        margin:0;
+      }
+      .item-time{
+        font-weight:600;
+        font-size:15.5px;
+        white-space:nowrap;
+      }
+      .item-desc{
+        font-size:14.5px;
+        line-height:1.55;
+        margin:3px 0 0;
+      }
+      .flyer{
+        display:block;
+        width:100%;
+        height:auto;
+        margin:0 auto;
+      }
+      footer{
+        border-top:1px solid var(--line);
+        margin-top:36px;
+        padding-top:32px;
+        text-align:center;
+      }
+      .book{
+        font-size:14.5px;
+        line-height:1.7;
+        margin:0 0 26px;
+      }
+      .back-link{
+        display:inline-block;
+        color:var(--ink);
+        font-size:13px;
+        font-weight:600;
+        letter-spacing:.18em;
+        text-transform:uppercase;
+        text-decoration:none;
+        border:1px solid #b9b2a2;
+        border-radius:999px;
+        padding:9px 22px;
+      }
+      .back-link:active{ background:#ece5d5; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <header>
+        <p class="brand">PAPAYA PLAYA PROJECT</p>
+        <p class="menu-title">WELLNESS JOURNEY</p>
+        <p class="menu-hours">JANUARY 1 &ndash; 12, 2027</p>
+      </header>
+
+      <main>
+        <section>
+          <h2 class="bar">Friday &middot; January 1</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Kids Activities</p><span class="item-time">11:00 AM &ndash; 3:00 PM</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Yoga, Breathwork &amp; Sound Healing</p><span class="item-time">12:30 PM</span></div>
+            <p class="item-desc">with Kali</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Temazcal Renacer</p><span class="item-time">4:00 PM</span></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Saturday &middot; January 2</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Yoga</p><span class="item-time">9:00 AM</span></div>
+            <p class="item-desc">with Monica</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Personal Consultations</p><span class="item-time">12:00 PM</span></div>
+            <p class="item-desc">with Haske &middot; 12:00PM &ndash; 12:45PM &middot; 1:00PM &ndash; 1:45PM &middot; 2:00PM &ndash; 2:45PM &middot; 3:00PM &ndash; 3:45PM</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Sunday &middot; January 3</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Women Temazcal</p><span class="item-time">4:00 PM</span></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Monday &middot; January 4</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Talk &middot; The Wisdom of the Four Elements</p></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Tuesday &middot; January 5</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Yoga</p><span class="item-time">9:00 AM</span></div>
+            <p class="item-desc">with Kali</p>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Cacao Ceremony</p><span class="item-time">4:00 PM</span></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Wednesday &middot; January 6</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Breathwork</p><span class="item-time">5:00 PM</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Temazcal</p><span class="item-time">6:00 PM</span></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Thursday &middot; January 7</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Yoga</p><span class="item-time">9:00 AM</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Talk &middot; The Power of Gratitude</p></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Friday &middot; January 8</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Yoga</p><span class="item-time">9:00 AM</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Personal Consultations</p><span class="item-time">12:00 PM</span></div>
+            <p class="item-desc">with Haske &middot; 12:00PM &ndash; 12:45PM &middot; 1:00PM &ndash; 1:45PM &middot; 2:00PM &ndash; 2:45PM &middot; 3:00PM &ndash; 3:45PM</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Saturday &middot; January 9</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Yoga</p><span class="item-time">9:00 AM</span></div>
+          </div>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Men Temazcal</p><span class="item-time">6:00 PM</span></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Sunday &middot; January 10</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Cacao Ceremony</p><span class="item-time">4:00 PM</span></div>
+            <p class="item-desc">with Haske</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Monday &middot; January 11</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Sunset Sound Healing</p><span class="item-time">5:00 PM</span></div>
+            <p class="item-desc">with Kali</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="bar">Tuesday &middot; January 12</h2>
+          <div class="item">
+            <div class="item-head"><p class="item-name">Personal Consultations</p><span class="item-time">12:00 PM</span></div>
+            <p class="item-desc">with Haske &middot; 12:00PM &ndash; 12:45PM &middot; 1:00PM &ndash; 1:45PM &middot; 2:00PM &ndash; 2:45PM &middot; 3:00PM &ndash; 3:45PM</p>
+          </div>
+        </section>
+
+        <section>
+          <img class="flyer" src="flyer-haske.jpg" alt="Haske Yilnayah — ancestral tradition guardian and medicine man, international peace ambassador, founder of the ancestral tradition group Nahualcoyotl Tollocan and the Teocalli healing house." />
+        </section>
+      </main>
+
+      <footer>
+        <p class="book">Book now! Limited capacity per session.<br />Ask at reception or Guest Experience.</p>
+        <a class="back-link" href="index.html">&larr; Back to Schedule</a>
+      </footer>
+
+    </div>
+  </body>
+</html>
